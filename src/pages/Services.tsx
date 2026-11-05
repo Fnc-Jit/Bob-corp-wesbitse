@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Card } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
-import { ArrowRightIcon, CheckIcon, IconResolver, ShieldIcon } from '../components/ui/Icons';
+import { ArrowRightIcon, IconResolver } from '../components/ui/Icons';
 import { SERVICES_DATA } from '../data/mockData';
 import { ServiceItem } from '../types';
 

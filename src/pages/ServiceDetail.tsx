@@ -6,8 +6,6 @@ import {
   ArrowRightIcon,
   CheckIcon,
   ShieldIcon,
-  AlertCircleIcon,
-  IconResolver,
   FileTextIcon
 } from '../components/ui/Icons';
 import { ServiceItem } from '../types';

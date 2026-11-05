@@ -1,6 +1,6 @@
 import React from 'react';
 import { Badge } from '../ui/Badge';
-import { LockIcon, ShieldIcon, CheckIcon, CpuIcon, LayersIcon } from '../ui/Icons';
+import { LockIcon, ShieldIcon, CheckIcon } from '../ui/Icons';
 
 export const SecuritySplit: React.FC = () => {
   const securityPillars = [

@@ -2,7 +2,7 @@ import React from 'react';
 import { Card } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
-import { ShieldIcon, MapPinIcon, CheckIcon, UsersIcon, TerminalIcon } from '../components/ui/Icons';
+import { ShieldIcon, MapPinIcon, CheckIcon, TerminalIcon } from '../components/ui/Icons';
 import { TEAM_MEMBERS } from '../data/mockData';
 
 export interface AboutProps {
