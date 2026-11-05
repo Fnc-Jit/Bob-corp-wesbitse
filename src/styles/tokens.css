@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* =====================================================================
+     BRAND ACCENT TOKENS (Easily swappable accent palette)
+     Replaces Cloudflare orange with specified Blue tokens
+     ===================================================================== */
+  --brand-primary: #0051C3;
+  --brand-hover: #0043A4;
+  --brand-active: #003585;
+  --brand-tint: #E6F0FF;
+  --brand-subtle: #F0F6FF;
+  --brand-focus-ring: rgba(0, 81, 195, 0.4);
+
+  /* =====================================================================
+     CLOUDFLARE KUMO NEUTRAL PALETTE
+     ===================================================================== */
+  --kumo-surface-base: #FFFFFF;
+  --kumo-surface-subtle: #F9FAFB;
+  --kumo-surface-muted: #F3F4F6;
+  --kumo-surface-elevated: #FFFFFF;
+
+  --kumo-border-line: #E5E7EB;
+  --kumo-border-strong: #D1D5DB;
+
+  --kumo-text-default: #111827;
+  --kumo-text-muted: #4B5563;
+  --kumo-text-subtle: #6B7280;
+  --kumo-text-inverse: #FFFFFF;
+
+  /* =====================================================================
+     DARK NAVY / CONTRAST SECTIONS (Cloudflare iconic dark blocks)
+     ===================================================================== */
+  --kumo-dark-base: #0B132B;
+  --kumo-dark-elevated: #111B38;
+  --kumo-dark-line: #1F2D52;
+  --kumo-dark-text: #F9FAFB;
+  --kumo-dark-muted: #94A3B8;
+
+  /* =====================================================================
+     METRICS & SHAPES
+     ===================================================================== */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  --container-max-width: 1200px;
+}
+
+/* Base resets & typography */
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--kumo-text-default);
+  background-color: var(--kumo-surface-base);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Container utility */
+.kumo-container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .kumo-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .kumo-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Subtle fade in keyframes */
+@keyframes kumoFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: kumoFadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom terminal scan pulse */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
