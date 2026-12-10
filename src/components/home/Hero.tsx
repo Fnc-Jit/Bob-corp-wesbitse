@@ -1,201 +1,119 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Button } from '../ui/Button';
-import { Badge } from '../ui/Badge';
-import { ShieldIcon, ArrowRightIcon, TerminalIcon, CheckIcon, ActivityIcon, ZapIcon } from '../ui/Icons';
 
 export interface HeroProps {
   onBookPentest: () => void;
-  onExploreServices: () => void;
+  onSeeHowWeWork: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onBookPentest, onExploreServices }) => {
-  const [activeScanIndex, setActiveScanIndex] = useState(0);
-
-  const scanLogs = [
-    { target: 'api.enterprise-mesh.internal', port: '443/TCP', status: 'BOLA detected in /v2/org/{id}/export', sev: 'Critical' },
-    { target: 'auth.cloud-k8s.infra', port: '6443/TCP', status: 'IMDSv2 hop bypass candidate verified', sev: 'High' },
-    { target: 'sso.identity-gateway.net', port: '8443/TCP', status: 'OAuth state parameter CSRF confirmed', sev: 'High' },
-    { target: 'billing-db-replica.vpc', port: '5432/TCP', status: 'Database port exposed to perimeter CIDR', sev: 'Medium' },
-  ];
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveScanIndex((prev) => (prev + 1) % scanLogs.length);
-    }, 2800);
-    return () => clearInterval(timer);
-  }, [scanLogs.length]);
-
+export const Hero: React.FC<HeroProps> = ({ onBookPentest, onSeeHowWeWork }) => {
   return (
-    <section className="relative overflow-hidden bg-white pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-[#E5E7EB]">
-      {/* Subtle background grid pattern reminiscent of Cloudflare's network backdrop */}
-      <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage: `radial-gradient(#0051C3 1px, transparent 1px)`,
-          backgroundSize: '24px 24px',
-        }}
-        aria-hidden="true"
-      />
+    <section className="relative bg-[#F8FAFC]">
+      <div className="grid lg:grid-cols-2">
+        {/* ---------- LEFT: illustration panel ---------- */}
+        <div className="relative h-[420px] overflow-hidden bg-[#0B1220] sm:h-[520px] lg:h-[760px]">
+          <img
+            src="/astronaut.png"
+            alt="Astronaut holding a glowing wireframe globe on a string, with bugs orbiting it"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          {/* readability scrim */}
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(11,18,32,0.5) 0%, rgba(11,18,32,0) 24%, rgba(11,18,32,0) 46%, rgba(11,18,32,0.72) 70%, rgba(11,18,32,0.97) 100%)',
+            }}
+          />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Left Column: Headlines & Action CTAs */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2">
-              <Badge variant="info" size="md">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0051C3]" />
-                Offensive Security · Bengaluru Lab
-              </Badge>
-              <span className="text-xs text-[#6B7280]">SOC 2 & ISO 27001 Aligned</span>
-            </div>
+          {/* floating scope words */}
+          <span className="absolute left-11 top-9 z-10 hidden items-center gap-2.5 font-mono text-[11px] tracking-[0.24em] text-[#E6F4EC] sm:flex">
+            <i className="h-[7px] w-[7px] rotate-45 border-[1.5px] border-emerald-400" aria-hidden="true" />
+            WEB APPS
+          </span>
+          <span className="absolute right-11 top-[108px] z-10 hidden items-center gap-2.5 font-mono text-[11px] tracking-[0.24em] text-[#E6F4EC] sm:flex">
+            APIS
+            <i className="h-[7px] w-[7px] rotate-45 border-[1.5px] border-emerald-400" aria-hidden="true" />
+          </span>
+          <span className="absolute left-10 top-[47%] z-10 hidden items-center gap-2.5 font-mono text-[11px] tracking-[0.24em] text-[#E6F4EC] sm:flex">
+            <i className="h-[7px] w-[7px] rotate-45 border-[1.5px] border-emerald-400" aria-hidden="true" />
+            CLOUD
+          </span>
+          <span className="absolute right-10 top-[35%] z-10 hidden items-center gap-2.5 font-mono text-[11px] tracking-[0.24em] text-[#E6F4EC] sm:flex">
+            NETWORKS
+            <i className="h-[7px] w-[7px] rotate-45 border-[1.5px] border-emerald-400" aria-hidden="true" />
+          </span>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#111827] leading-[1.08]">
-              Offensive security,{' '}
-              <span className="text-[#0051C3] underline decoration-[#0051C3]/30 decoration-wavy">
-                built for speed.
-              </span>
-            </h1>
+          {/* tagline */}
+          <div
+            className="absolute inset-x-8 bottom-8 z-10 font-display text-3xl font-bold leading-[1.14] tracking-tight text-white sm:inset-x-11 sm:bottom-10 sm:text-4xl"
+            style={{ textShadow: '0 2px 26px rgba(11,18,32,0.85)' }}
+          >
+            When nothing goes right...<br />
+            <span className="text-emerald-400">GO TEST.</span>
+          </div>
+        </div>
 
-            <p className="text-lg sm:text-xl text-[#4B5563] font-normal leading-relaxed max-w-2xl">
-              Penetration testing and continuous security validation for modern businesses. Combining AI-assisted attack surface recon with senior, human-led manual exploit validation. No false positives. No noise.
-            </p>
-
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-              <Button
-                variant="primary"
-                size="lg"
-                iconRight
-                onClick={onBookPentest}
-                className="group"
-              >
-                Book a pentest
-              </Button>
-              <Button
-                variant="secondary"
-                size="lg"
-                onClick={onExploreServices}
-              >
-                Explore services
-              </Button>
-            </div>
-
-            {/* Micro Trust Bullets */}
-            <div className="pt-4 flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-[#4B5563]">
-              <div className="flex items-center gap-1.5">
-                <CheckIcon size={16} className="text-[#0051C3]" />
-                <span>Zero false positives guaranteed</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <CheckIcon size={16} className="text-[#0051C3]" />
-                <span>Free 30-day remediation retest</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <CheckIcon size={16} className="text-[#0051C3]" />
-                <span>Mutual NDA & signed safe harbor</span>
-              </div>
+        {/* ---------- RIGHT: content panel ---------- */}
+        <div className="relative flex flex-col justify-center px-6 py-16 sm:px-12 lg:min-h-[760px] lg:px-24">
+          {/* rotating badge (decorative) */}
+          <div className="absolute right-6 top-6 hidden h-32 w-32 md:block lg:right-10 lg:top-8" aria-hidden="true">
+            <div className="absolute inset-2 rounded-full border border-dashed border-[#C6D2E2]" />
+            <svg viewBox="0 0 128 128" className="h-full w-full animate-spin-slow">
+              <defs>
+                <path id="kasaat-badge-circle" d="M64,64 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0" />
+              </defs>
+              <text fontSize="10.5" letterSpacing="3" fill="#0B1220" className="font-mono">
+                <textPath href="#kasaat-badge-circle">OFFENSIVE SECURITY • BENGALURU •</textPath>
+              </text>
+            </svg>
+            <div className="absolute inset-0 flex items-center justify-center font-mono text-xl font-bold text-[#0B1220]">
+              $_
             </div>
           </div>
 
-          {/* Right Column: Abstract Security Terminal & Scan Visual (SVG/CSS only) */}
-          <div className="lg:col-span-5">
-            <div className="relative rounded-xl border border-[#1F2D52] bg-[#0B132B] text-white shadow-2xl overflow-hidden">
-              {/* Terminal Window Header */}
-              <div className="flex items-center justify-between px-4 py-3 bg-[#111B38] border-b border-[#1F2D52]">
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-[#EF4444]/80" />
-                  <div className="w-3 h-3 rounded-full bg-[#F59E0B]/80" />
-                  <div className="w-3 h-3 rounded-full bg-[#10B981]/80" />
-                  <span className="text-xs font-mono text-gray-400 ml-2">
-                    bobcorp-recon-engine v2.6.4
-                  </span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                  <span className="text-[11px] font-mono text-emerald-400">ACTIVE ENGINE</span>
-                </div>
-              </div>
+          <p className="font-mono text-[11.5px] tracking-[0.18em] text-emerald-700">
+            THE ATTACKERS ARE ALREADY LOOKING. WE ARE TOO.
+          </p>
 
-              {/* Terminal Body */}
-              <div className="p-5 font-mono text-xs space-y-4">
-                <div className="text-gray-400">
-                  <span className="text-[#60A5FA]">root@blr-lab:~#</span> bobcorp scan --target staging-cluster.env --depth full --human-triage
-                </div>
+          <h1 className="mt-6 font-display text-6xl font-bold leading-none tracking-[-0.035em] text-[#0B1220] sm:text-7xl lg:text-[112px]">
+            <span className="sr-only">Kasaat — manual penetration testing for web applications, APIs and cloud</span>
+            KASAAT<span className="text-emerald-600">.</span>
+          </h1>
 
-                <div className="grid grid-cols-2 gap-2 text-[11px] bg-[#070D1F] p-2.5 rounded border border-[#1F2D52]/60">
-                  <div>
-                    <span className="text-gray-500">Methodology:</span>{' '}
-                    <span className="text-gray-200">OWASP ASVS 4.0</span>
-                  </div>
-                  <div>
-                    <span className="text-gray-500">Operator:</span>{' '}
-                    <span className="text-[#93C5FD]">OSCP #84912</span>
-                  </div>
-                  <div>
-                    <span className="text-gray-500">Telemetry:</span>{' '}
-                    <span className="text-emerald-400">Isolated Sandbox</span>
-                  </div>
-                  <div>
-                    <span className="text-gray-500">Scope Status:</span>{' '}
-                    <span className="text-emerald-400">100% Authorized</span>
-                  </div>
-                </div>
+          <p className="mt-6 max-w-[460px] text-base leading-[1.75] text-slate-600 sm:text-[16.5px]">
+            We break into your web applications, APIs and cloud — with written authorization,
+            in isolated environments, and only verified findings in your report.
+            Based in Bengaluru, testing for teams anywhere.
+          </p>
 
-                {/* Live Scan Findings Ticker */}
-                <div className="space-y-2 pt-1">
-                  <div className="text-[11px] uppercase tracking-wider text-gray-500 font-semibold flex items-center justify-between">
-                    <span>Active Exploit Chaining</span>
-                    <span>Verified PoCs</span>
-                  </div>
+          <div className="mt-9 flex flex-wrap items-center gap-3.5">
+            <Button variant="primary" size="lg" iconRight onClick={onBookPentest} className="group">
+              Book a pentest
+            </Button>
+            <Button variant="secondary" size="lg" onClick={onSeeHowWeWork}>
+              See how we work
+            </Button>
+          </div>
 
-                  {scanLogs.map((log, index) => {
-                    const isCurrent = activeScanIndex === index;
-                    return (
-                      <div
-                        key={index}
-                        className={`p-2.5 rounded transition-all duration-300 border ${
-                          isCurrent
-                            ? 'bg-[#132247] border-[#3B82F6] text-white shadow-md'
-                            : 'bg-[#0B132B] border-[#1F2D52]/50 text-gray-400 opacity-60'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="font-semibold text-gray-200 truncate max-w-[190px]">
-                            {log.target}
-                          </span>
-                          <span
-                            className={`text-[10px] px-1.5 py-0.5 rounded font-bold uppercase tracking-wider ${
-                              log.sev === 'Critical'
-                                ? 'bg-red-950/80 text-red-300 border border-red-700/60'
-                                : log.sev === 'High'
-                                ? 'bg-amber-950/80 text-amber-300 border border-amber-700/60'
-                                : 'bg-blue-950/80 text-blue-300 border border-blue-700/60'
-                            }`}
-                          >
-                            {log.sev}
-                          </span>
-                        </div>
-                        <div className="text-[11px] text-gray-300 truncate">
-                          {log.status}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
+          <div className="mt-8 rounded-md border border-dashed border-[#A9BACF] px-4 py-3 font-mono text-[11.5px] tracking-wide text-[#33415C]">
+            FROM ₹40,000 / DOMAIN · +₹10,000 PER SUBDOMAIN
+          </div>
+          <p className="mt-3.5 font-mono text-[10.5px] tracking-[0.16em] text-slate-500">
+            MORE THAN 5 SUBDOMAINS → CONTACT US · FREE RETEST INCLUDED
+          </p>
 
-                {/* Terminal Footer Status Bar */}
-                <div className="pt-2 border-t border-[#1F2D52] flex items-center justify-between text-[11px] text-gray-400">
-                  <div className="flex items-center gap-1.5">
-                    <ZapIcon size={12} className="text-[#60A5FA]" />
-                    <span>AI surface discovery</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-emerald-400">
-                    <CheckIcon size={12} />
-                    <span>Manual verification locked</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+          {/* vertical sticker (decorative) */}
+          <div
+            className="absolute right-0 top-1/2 hidden -translate-y-1/2 rounded-l-lg bg-[#0B1220] pl-3 pr-4 py-5 lg:flex lg:items-center lg:justify-center"
+            aria-hidden="true"
+          >
+            <span
+              className="block font-mono text-[10.5px] leading-none tracking-[0.26em] text-white"
+              style={{ writingMode: 'vertical-rl' }}
+            >
+              EVERY FINDING <b className="text-emerald-400">PROVEN</b>
+            </span>
           </div>
         </div>
       </div>

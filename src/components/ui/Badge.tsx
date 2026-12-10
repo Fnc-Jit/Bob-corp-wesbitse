@@ -19,12 +19,12 @@ export const Badge: React.FC<BadgeProps> = ({
   }[size];
 
   const variantStyles = {
-    info: 'bg-[#E6F0FF] text-[#0051C3] border border-[#B8D5FF] font-medium',
-    neutral: 'bg-[#F3F4F6] text-[#374151] border border-[#E5E7EB]',
+    info: 'bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0] font-medium',
+    neutral: 'bg-[#F1F5F9] text-[#334155] border border-[#E2E8F0]',
     success: 'bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]',
     warning: 'bg-[#FFFBEB] text-[#92400E] border border-[#FDE68A]',
     critical: 'bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]',
-    outline: 'bg-transparent text-[#4B5563] border border-[#D1D5DB]',
+    outline: 'bg-transparent text-[#475569] border border-[#CBD5E1]',
   }[variant];
 
   return (

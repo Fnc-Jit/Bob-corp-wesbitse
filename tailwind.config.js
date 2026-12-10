@@ -37,9 +37,10 @@ export default {
           'Roboto',
           'Helvetica',
           'Arial',
-          'sans-serif'
+          'sans-serif',
         ],
         mono: [
+          'JetBrains Mono',
           'ui-monospace',
           'SFMono-Regular',
           'Menlo',
@@ -47,12 +48,21 @@ export default {
           'Consolas',
           '"Liberation Mono"',
           '"Courier New"',
-          'monospace'
-        ]
+          'monospace',
+        ],
+        display: [
+          'Space Grotesk',
+          'Inter',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"Segoe UI"',
+          'Roboto',
+          'sans-serif',
+        ],
       },
       boxShadow: {
         'kumo-card': '0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03)',
-        'kumo-hover': '0 4px 12px rgba(0, 81, 195, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04)',
+        'kumo-hover': '0 4px 12px rgba(4, 120, 87, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04)',
         'kumo-dropdown': '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.06)',
       },
       maxWidth: {

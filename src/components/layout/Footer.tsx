@@ -1,84 +1,70 @@
 import React from 'react';
-import { ShieldIcon, MapPinIcon } from '../ui/Icons';
+import { MapPinIcon } from '../ui/Icons';
 import { PageRoute } from '../../types';
 
 export interface FooterProps {
-  onNavigate: (page: PageRoute) => void;
+  onNavigate: (page: PageRoute, targetId?: string) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
-    <footer className="bg-[#0B132B] text-white border-t border-[#1F2D52] pt-16 pb-12">
+    <footer className="bg-[#0B1220] text-white border-t border-[#1F2B45] pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Footer Columns */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 lg:gap-12 pb-12 border-b border-[#1F2D52]">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 lg:gap-12 pb-12 border-b border-[#1F2B45]">
           {/* Brand & Blurb Column */}
           <div className="col-span-2 space-y-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[#0051C3] flex items-center justify-center text-white">
-                <ShieldIcon size={20} />
-              </div>
-              <span className="text-xl font-bold tracking-tight text-white">
-                Bob<span className="text-[#3B82F6]">Corp</span>
-              </span>
+            <div className="flex items-center">
+              <img
+                src="/logo.png"
+                alt="Kasaat"
+                className="h-9 w-auto object-contain"
+              />
             </div>
-            <p className="text-sm text-gray-400 max-w-sm leading-relaxed">
-              Offensive security engineered for speed and precision. Delivering rigorous manual pentesting, cloud reviews, and AI-assisted recon with human validation from Bengaluru to global enterprises.
+            <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
+              Manual-led penetration testing and complete vulnerability analysis for web applications, APIs, cloud, and networks. Transparent domain-based pricing from Bengaluru.
             </p>
 
-            <div className="pt-2 flex items-center gap-2 text-xs text-gray-400">
-              <MapPinIcon size={16} className="text-[#3B82F6] shrink-0" />
-              <span>Indiranagar, Bengaluru, Karnataka 560038, India</span>
-            </div>
-
-            {/* Cloudflare-style Operational Status Indicator */}
-            <div className="pt-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#111B38] border border-[#1F2D52] text-xs text-gray-300">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                <span className="font-medium text-emerald-400">Security Operations Active</span>
-                <span className="text-gray-500">•</span>
-                <span className="text-gray-400">All systems operational</span>
-              </div>
+            <div className="pt-2 flex items-center gap-2 text-xs text-slate-400">
+              <MapPinIcon size={16} className="text-[#34D399] shrink-0" />
+              <span>Bengaluru, Karnataka, India</span>
             </div>
           </div>
 
           {/* Column 1: Services */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-300 mb-4">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-4">
               Services
             </h4>
-            <ul className="space-y-2.5 text-sm text-gray-400">
+            <ul className="space-y-2.5 text-sm text-slate-400">
               <li>
-                <button onClick={() => onNavigate('services')} className="hover:text-white transition-colors">
+                <button onClick={() => onNavigate('services')} className="hover:text-white transition-colors text-left">
+                  Complete Vulnerability Analysis
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('services')} className="hover:text-white transition-colors text-left">
                   Web App Pentesting
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('services')} className="hover:text-white transition-colors">
+                <button onClick={() => onNavigate('services')} className="hover:text-white transition-colors text-left">
                   API Security Testing
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('services')} className="hover:text-white transition-colors">
+                <button onClick={() => onNavigate('services')} className="hover:text-white transition-colors text-left">
                   Cloud Infrastructure Review
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('services')} className="hover:text-white transition-colors">
+                <button onClick={() => onNavigate('services')} className="hover:text-white transition-colors text-left">
                   Network Pentesting
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('services')} className="hover:text-white transition-colors">
-                  Continuous Recon (ASM)
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onNavigate('services')} className="hover:text-white transition-colors">
-                  Red Team Exercises
+                <button onClick={() => onNavigate('services')} className="hover:text-white transition-colors text-left">
+                  Continuous Assessment & Red Team
                 </button>
               </li>
             </ul>
@@ -86,99 +72,94 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           {/* Column 2: Company */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-300 mb-4">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-4">
               Company
             </h4>
-            <ul className="space-y-2.5 text-sm text-gray-400">
+            <ul className="space-y-2.5 text-sm text-slate-400">
               <li>
-                <button onClick={() => onNavigate('about')} className="hover:text-white transition-colors">
-                  About Bob Corp
+                <button onClick={() => onNavigate('about')} className="hover:text-white transition-colors text-left">
+                  About Kasaat
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('about')} className="hover:text-white transition-colors">
-                  Bengaluru Security Lab
+                <button onClick={() => onNavigate('methodology')} className="hover:text-white transition-colors text-left">
+                  Methodology
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('about')} className="hover:text-white transition-colors">
-                  Leadership & Researchers
+                <button onClick={() => onNavigate('about')} className="hover:text-white transition-colors text-left">
+                  Our Security Team
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('pricing')} className="hover:text-white transition-colors">
+                <button onClick={() => onNavigate('pricing')} className="hover:text-white transition-colors text-left">
                   Engagement Models
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('contact')} className="hover:text-white transition-colors">
-                  Careers & Fellowships
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onNavigate('contact')} className="hover:text-white transition-colors">
+                <button onClick={() => onNavigate('contact')} className="hover:text-white transition-colors text-left">
                   Contact Us
                 </button>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Resources & Compliance */}
+          {/* Column 3: Resources & Legal */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-300 mb-4">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-4">
               Resources & Legal
             </h4>
-            <ul className="space-y-2.5 text-sm text-gray-400">
+            <ul className="space-y-2.5 text-sm text-slate-400">
               <li>
-                <a href="#compliance" className="hover:text-white transition-colors">
-                  SOC 2 & ISO 27001 Alignment
-                </a>
-              </li>
-              <li>
-                <a href="#workflow" className="hover:text-white transition-colors">
-                  Testing Methodology
-                </a>
-              </li>
-              <li>
-                <button onClick={() => onNavigate('contact')} className="hover:text-white transition-colors">
-                  Sample Pentest Report
+                <button onClick={() => onNavigate('pricing')} className="hover:text-white transition-colors text-left">
+                  Pricing
                 </button>
               </li>
               <li>
-                <a href="#faq" className="hover:text-white transition-colors">
+                <button onClick={() => onNavigate('home', 'compliance')} className="hover:text-white transition-colors text-left">
+                  Standards We Test Against
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('home', 'workflow')} className="hover:text-white transition-colors text-left">
+                  Engagement Lifecycle
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('home', 'faq')} className="hover:text-white transition-colors text-left">
                   Engagement FAQ
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#data-privacy" className="hover:text-white transition-colors">
-                  Data Isolation & NDA Policy
-                </a>
+                <button onClick={() => onNavigate('home', 'data-privacy')} className="hover:text-white transition-colors text-left">
+                  Data Protection & NDA Policy
+                </button>
               </li>
               <li>
-                <a href="#data-privacy" className="hover:text-white transition-colors">
-                  Responsible Disclosure
-                </a>
+                <button onClick={() => onNavigate('contact')} className="hover:text-white transition-colors text-left">
+                  Request Scoping Call
+                </button>
               </li>
             </ul>
           </div>
         </div>
 
         {/* Bottom Bar: Copyright and Standards */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div>
-            © {new Date().getFullYear()} Bob Corp Technologies Pvt. Ltd. All rights reserved.
+            © {new Date().getFullYear()} Kasaat. All rights reserved.
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex items-center flex-wrap justify-center gap-4 sm:gap-6">
             <span>Bengaluru · Karnataka · India</span>
             <span>•</span>
-            <span className="text-gray-400">Offensive Security, Built for Speed</span>
+            <span className="text-slate-400">Penetration Testing & Vulnerability Analysis</span>
             <span>•</span>
-            <a href="#data-privacy" className="text-gray-400 hover:text-white transition-colors">
-              Privacy Policy
-            </a>
-            <a href="#data-privacy" className="text-gray-400 hover:text-white transition-colors">
-              Terms of Engagement
-            </a>
+            <button
+              onClick={() => onNavigate('home', 'data-privacy')}
+              className="text-slate-400 hover:text-white transition-colors"
+            >
+              Data Handling
+            </button>
           </div>
         </div>
       </div>

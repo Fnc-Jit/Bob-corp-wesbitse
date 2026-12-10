@@ -1,4 +1,4 @@
-export type PageRoute = 'home' | 'services' | 'service-detail' | 'about' | 'contact' | 'pricing';
+export type PageRoute = 'home' | 'services' | 'service-detail' | 'methodology' | 'about' | 'contact' | 'pricing';
 
 export interface MegaMenuItem {
   title: string;
@@ -25,6 +25,9 @@ export interface ServiceItem {
   category: string;
   shortDescription: string;
   fullDescription: string;
+  howWeTest?: string;
+  pricingNote?: string;
+  bestFor?: string;
   iconName: string;
   deliveryTime: string;
   targetAudience: string;
@@ -95,6 +98,8 @@ export interface ContactFormData {
   fullName: string;
   workEmail: string;
   companyName: string;
+  baseDomain: string;
+  additionalSubdomains: string;
   serviceInterest: string;
   timeline: string;
   message: string;

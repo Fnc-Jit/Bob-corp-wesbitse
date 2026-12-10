@@ -7,36 +7,36 @@
      BRAND ACCENT TOKENS (Easily swappable accent palette)
      Replaces Cloudflare orange with specified Blue tokens
      ===================================================================== */
-  --brand-primary: #0051C3;
-  --brand-hover: #0043A4;
-  --brand-active: #003585;
-  --brand-tint: #E6F0FF;
-  --brand-subtle: #F0F6FF;
-  --brand-focus-ring: rgba(0, 81, 195, 0.4);
+  --brand-primary: #047857;
+  --brand-hover: #065F46;
+  --brand-active: #064E3B;
+  --brand-tint: #ECFDF5;
+  --brand-subtle: #F0FDF6;
+  --brand-focus-ring: rgba(4, 120, 87, 0.4);
 
   /* =====================================================================
      CLOUDFLARE KUMO NEUTRAL PALETTE
      ===================================================================== */
   --kumo-surface-base: #FFFFFF;
-  --kumo-surface-subtle: #F9FAFB;
-  --kumo-surface-muted: #F3F4F6;
+  --kumo-surface-subtle: #F8FAFC;
+  --kumo-surface-muted: #F1F5F9;
   --kumo-surface-elevated: #FFFFFF;
 
-  --kumo-border-line: #E5E7EB;
-  --kumo-border-strong: #D1D5DB;
+  --kumo-border-line: #E2E8F0;
+  --kumo-border-strong: #CBD5E1;
 
-  --kumo-text-default: #111827;
-  --kumo-text-muted: #4B5563;
-  --kumo-text-subtle: #6B7280;
+  --kumo-text-default: #0B1220;
+  --kumo-text-muted: #475569;
+  --kumo-text-subtle: #64748B;
   --kumo-text-inverse: #FFFFFF;
 
   /* =====================================================================
      DARK NAVY / CONTRAST SECTIONS (Cloudflare iconic dark blocks)
      ===================================================================== */
-  --kumo-dark-base: #0B132B;
-  --kumo-dark-elevated: #111B38;
-  --kumo-dark-line: #1F2D52;
-  --kumo-dark-text: #F9FAFB;
+  --kumo-dark-base: #0B1220;
+  --kumo-dark-elevated: #111A2E;
+  --kumo-dark-line: #1F2B45;
+  --kumo-dark-text: #F8FAFC;
   --kumo-dark-muted: #94A3B8;
 
   /* =====================================================================
@@ -133,4 +133,16 @@ body {
 
 .animate-pulse-glow {
   animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* ---- Direction F motion utilities ---- */
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.animate-spin-slow { animation: spin-slow 16s linear infinite; }
+.animate-marquee { animation: marquee 30s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .animate-marquee { animation: none; }
 }

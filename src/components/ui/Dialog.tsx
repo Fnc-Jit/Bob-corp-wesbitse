@@ -48,22 +48,22 @@ export const Dialog: React.FC<DialogProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="dialog-title"
-        className="relative w-full max-w-lg rounded-xl bg-white border border-[#E5E7EB] shadow-2xl p-6 sm:p-8 z-10 animate-fade-up max-h-[90vh] overflow-y-auto"
+        className="relative w-full max-w-lg rounded-xl bg-white border border-[#E2E8F0] shadow-2xl p-6 sm:p-8 z-10 animate-fade-up max-h-[90vh] overflow-y-auto"
       >
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 text-[#6B7280] hover:text-[#111827] p-1 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-[#0051C3]"
+          className="absolute top-5 right-5 text-[#64748B] hover:text-[#0B1220] p-1 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-[#047857]"
           aria-label="Close dialog"
         >
           <XIcon size={20} />
         </button>
 
         <div className="mb-6">
-          <h2 id="dialog-title" className="text-xl font-bold text-[#111827]">
+          <h2 id="dialog-title" className="text-xl font-bold text-[#0B1220]">
             {title}
           </h2>
           {description && (
-            <p className="mt-1 text-sm text-[#4B5563]">{description}</p>
+            <p className="mt-1 text-sm text-[#475569]">{description}</p>
           )}
         </div>
 

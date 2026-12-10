@@ -27,7 +27,7 @@ export const Accordion: React.FC<AccordionProps> & {
 
   return (
     <AccordionContext.Provider value={{ openItem, toggleItem }}>
-      <div className={`divide-y divide-[#E5E7EB] border-y border-[#E5E7EB] ${className}`}>
+      <div className={`divide-y divide-[#E2E8F0] border-y border-[#E2E8F0] ${className}`}>
         {children}
       </div>
     </AccordionContext.Provider>
@@ -66,13 +66,13 @@ const AccordionTrigger: React.FC<{
       type="button"
       onClick={() => accContext.toggleItem(itemContext.id)}
       aria-expanded={itemContext.isOpen}
-      className={`flex w-full items-center justify-between py-4 text-left font-medium text-[#111827] hover:text-[#0051C3] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0051C3] rounded-sm ${className}`}
+      className={`flex w-full items-center justify-between py-4 text-left font-medium text-[#0B1220] hover:text-[#047857] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] rounded-sm ${className}`}
     >
       <span className="text-base sm:text-lg">{children}</span>
       <ChevronDownIcon
         size={18}
-        className={`text-[#6B7280] transition-transform duration-200 shrink-0 ml-4 ${
-          itemContext.isOpen ? 'rotate-180 text-[#0051C3]' : ''
+        className={`text-[#64748B] transition-transform duration-200 shrink-0 ml-4 ${
+          itemContext.isOpen ? 'rotate-180 text-[#047857]' : ''
         }`}
       />
     </button>
@@ -89,7 +89,7 @@ const AccordionContent: React.FC<{
   if (!itemContext.isOpen) return null;
 
   return (
-    <div className={`pb-4 pt-1 text-sm sm:text-base text-[#4B5563] leading-relaxed animate-fade-up ${className}`}>
+    <div className={`pb-4 pt-1 text-sm sm:text-base text-[#475569] leading-relaxed animate-fade-up ${className}`}>
       {children}
     </div>
   );

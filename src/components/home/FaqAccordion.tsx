@@ -5,36 +5,36 @@ import { FAQ_DATA } from '../../data/mockData';
 
 export const FaqAccordion: React.FC = () => {
   return (
-    <section id="faq" className="py-20 bg-[#F9FAFB] border-b border-[#E5E7EB]">
+    <section id="faq" className="py-20 bg-[#F8FAFC] border-b border-[#E2E8F0]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <Badge variant="info" size="sm" className="mb-2">
             Frequently Asked Questions
           </Badge>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#111827]">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1220]">
             Everything you need to know about our engagements
           </h2>
-          <p className="mt-2 text-base text-[#4B5563]">
-            Clear, straightforward answers about how Bob Corp conducts security testing, reports findings, and protects your confidential assets.
+          <p className="mt-2 text-base text-[#475569]">
+            Clear, straightforward answers about how Kasaat conducts security testing, reports findings, and protects your confidential assets.
           </p>
         </div>
 
-        <div className="bg-white rounded-xl border border-[#E5E7EB] p-6 sm:p-8 shadow-xs">
+        <div className="bg-white rounded-xl border border-[#E2E8F0] p-6 sm:p-8 shadow-xs">
           <Accordion defaultValue="faq-1">
             {FAQ_DATA.map((faq) => (
               <Accordion.Item key={faq.id} id={faq.id}>
                 <Accordion.Trigger>
-                  <span className="font-semibold text-base sm:text-lg text-[#111827]">
+                  <span className="font-semibold text-base sm:text-lg text-[#0B1220]">
                     {faq.question}
                   </span>
                 </Accordion.Trigger>
                 <Accordion.Content>
                   <div className="pt-2">
-                    <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
                       {faq.answer}
                     </p>
                     {faq.category && (
-                      <span className="inline-block mt-3 text-[11px] font-mono text-[#0051C3] bg-[#E6F0FF] px-2 py-0.5 rounded">
+                      <span className="inline-block mt-3 text-[11px] font-mono text-[#047857] bg-[#ECFDF5] px-2 py-0.5 rounded">
                         Category: {faq.category}
                       </span>
                     )}
@@ -45,9 +45,9 @@ export const FaqAccordion: React.FC = () => {
           </Accordion>
         </div>
 
-        <div className="mt-8 text-center text-xs text-[#6B7280]">
+        <div className="mt-8 text-center text-xs text-[#64748B]">
           Have a unique requirement or custom scope questions?{' '}
-          <a href="#contact" className="text-[#0051C3] font-semibold underline underline-offset-4">
+          <a href="#contact" className="text-[#047857] font-semibold underline underline-offset-4">
             Speak directly with our Bengaluru security engineers →
           </a>
         </div>

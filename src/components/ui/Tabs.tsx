@@ -46,7 +46,7 @@ const TabsList: React.FC<{ children: React.ReactNode; className?: string }> = ({
   return (
     <div
       role="tablist"
-      className={`flex items-center gap-2 border-b border-[#E5E7EB] overflow-x-auto scrollbar-none ${className}`}
+      className={`flex items-center gap-2 border-b border-[#E2E8F0] overflow-x-auto scrollbar-none ${className}`}
     >
       {children}
     </div>
@@ -70,8 +70,8 @@ const TabsTrigger: React.FC<{
       onClick={() => context.setActiveTab(value)}
       className={`py-3 px-4 text-sm font-medium transition-all duration-150 border-b-2 whitespace-nowrap focus:outline-none ${
         isActive
-          ? 'border-[#0051C3] text-[#0051C3]'
-          : 'border-transparent text-[#4B5563] hover:text-[#111827] hover:border-[#D1D5DB]'
+          ? 'border-[#047857] text-[#047857]'
+          : 'border-transparent text-[#475569] hover:text-[#0B1220] hover:border-[#CBD5E1]'
       } ${className}`}
     >
       {children}

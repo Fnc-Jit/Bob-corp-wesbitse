@@ -1,7 +1,5 @@
 import React from 'react';
 import { Button } from '../ui/Button';
-import { Badge } from '../ui/Badge';
-import { ShieldIcon, ArrowRightIcon } from '../ui/Icons';
 
 export interface FinalCtaProps {
   onBookPentest: () => void;
@@ -10,12 +8,12 @@ export interface FinalCtaProps {
 
 export const FinalCta: React.FC<FinalCtaProps> = ({ onBookPentest, onContactSales }) => {
   return (
-    <section className="bg-[#0B132B] text-white py-20 relative overflow-hidden">
+    <section className="bg-[#0B1220] text-white py-20 relative overflow-hidden">
       {/* Decorative background grid subtle overlay */}
       <div
         className="absolute inset-0 opacity-[0.05] pointer-events-none"
         style={{
-          backgroundImage: `radial-gradient(#3B82F6 1px, transparent 1px)`,
+          backgroundImage: `radial-gradient(#34D399 1px, transparent 1px)`,
           backgroundSize: '24px 24px',
         }}
         aria-hidden="true"
@@ -25,8 +23,8 @@ export const FinalCta: React.FC<FinalCtaProps> = ({ onBookPentest, onContactSale
         <div className="max-w-3xl mx-auto space-y-6">
           <div className="inline-flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs font-mono uppercase tracking-wider text-gray-300">
-              Immediate Scoping Slots Available
+            <span className="text-xs font-mono uppercase tracking-wider text-slate-300">
+              Now booking engagements
             </span>
           </div>
 
@@ -34,8 +32,8 @@ export const FinalCta: React.FC<FinalCtaProps> = ({ onBookPentest, onContactSale
             Find the gaps before attackers do.
           </h2>
 
-          <p className="text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto">
-            Get an authoritative, auditor-ready penetration testing report with verified proof-of-concept exploits. Free 30-day verification retesting included with every engagement.
+          <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
+            Get a clear vulnerability analysis report with verified reproduction steps and practical fixes. Free retest included after you patch.
           </p>
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -52,16 +50,16 @@ export const FinalCta: React.FC<FinalCtaProps> = ({ onBookPentest, onContactSale
               variant="outline"
               size="lg"
               onClick={onContactSales}
-              className="w-full sm:w-auto text-white border-gray-400 hover:bg-white/10 hover:text-white"
+              className="w-full sm:w-auto text-white border-slate-400 hover:bg-white/10 hover:text-white"
             >
-              Talk to our security leads
+              Talk to our team
             </Button>
           </div>
 
-          <div className="pt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-gray-400">
-            <span>✓ Fixed-price scoping in 24 hours</span>
-            <span>✓ Zero false positives guarantee</span>
-            <span>✓ Bengaluru lab & global coverage</span>
+          <div className="pt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400">
+            <span>✓ Transparent pricing from ₹40,000</span>
+            <span>✓ Free retest after fixes</span>
+            <span>✓ Based in Bengaluru</span>
           </div>
         </div>
       </div>

@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Banner } from './components/layout/Banner';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { Home } from './pages/Home';
 import { Services } from './pages/Services';
 import { ServiceDetail } from './pages/ServiceDetail';
+import { Methodology } from './pages/Methodology';
 import { About } from './pages/About';
 import { Contact } from './pages/Contact';
 import { Pricing } from './pages/Pricing';
@@ -13,6 +13,7 @@ import { Button } from './components/ui/Button';
 import { Input } from './components/ui/Input';
 import { Textarea } from './components/ui/Textarea';
 import { Select } from './components/ui/Select';
+import { DomainScopeFields } from './components/ui/DomainScopeFields';
 import { CheckIcon } from './components/ui/Icons';
 import { SERVICES_DATA } from './data/mockData';
 import { PageRoute, ServiceItem } from './types';
@@ -21,13 +22,15 @@ export const App: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<PageRoute>('home');
   const [selectedService, setSelectedService] = useState<ServiceItem>(SERVICES_DATA[0]);
   const [isBookModalOpen, setIsBookModalOpen] = useState(false);
-  const [modalServiceInterest, setModalServiceInterest] = useState('Web Application Pentesting');
+  const [modalServiceInterest, setModalServiceInterest] = useState('Complete Vulnerability Analysis');
   const [modalSuccess, setModalSuccess] = useState(false);
 
   // Modal form states
   const [modalName, setModalName] = useState('');
   const [modalEmail, setModalEmail] = useState('');
   const [modalCompany, setModalCompany] = useState('');
+  const [modalBaseDomain, setModalBaseDomain] = useState('');
+  const [modalSubdomains, setModalSubdomains] = useState('0');
   const [modalNotes, setModalNotes] = useState('');
   const [modalError, setModalError] = useState('');
 
@@ -36,6 +39,7 @@ export const App: React.FC = () => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
       if (hash === 'services') setCurrentPage('services');
+      else if (hash === 'methodology') setCurrentPage('methodology');
       else if (hash === 'pricing') setCurrentPage('pricing');
       else if (hash === 'about') setCurrentPage('about');
       else if (hash === 'contact') setCurrentPage('contact');
@@ -103,10 +107,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111827]">
-      {/* Top Dismissible Announcement Banner */}
-      <Banner onLearnMore={() => navigateTo('home', 'workflow')} />
-
+    <div className="min-h-screen flex flex-col bg-white text-[#0B1220]">
       {/* Sticky Main Navigation */}
       <Navbar
         currentPage={currentPage}
@@ -122,6 +123,7 @@ export const App: React.FC = () => {
             onBookPentest={() => openBookPentestModal()}
             onNavigateContact={() => navigateTo('contact')}
             onNavigateServices={() => navigateTo('services')}
+            onNavigateMethodology={() => navigateTo('methodology')}
           />
         )}
 
@@ -137,6 +139,13 @@ export const App: React.FC = () => {
             service={selectedService}
             onBack={() => navigateTo('services')}
             onBookPentest={openBookPentestModal}
+          />
+        )}
+
+        {currentPage === 'methodology' && (
+          <Methodology
+            onBookPentest={() => openBookPentestModal('Complete Vulnerability Analysis')}
+            onNavigatePricing={() => navigateTo('pricing')}
           />
         )}
 
@@ -158,11 +167,12 @@ export const App: React.FC = () => {
           <Pricing
             onBookPentest={openBookPentestModal}
             onContactSales={() => navigateTo('contact')}
+            onNavigateMethodology={() => navigateTo('methodology')}
           />
         )}
       </main>
 
-      {/* Cloudflare-Style Multi-Column Global Footer */}
+      {/* Global Footer */}
       <Footer onNavigate={navigateTo} />
 
       {/* Accessible "Book a Pentest" Modal Dialog */}
@@ -170,18 +180,18 @@ export const App: React.FC = () => {
         isOpen={isBookModalOpen}
         onClose={() => setIsBookModalOpen(false)}
         title="Schedule a Penetration Test"
-        description="Connect directly with Bob Corp security researchers in Bengaluru. We provide fixed-scope proposals within 24 hours under mutual NDA."
+        description="Connect directly with Kasaat in Bengaluru. Share your domain scope to confirm pricing and schedule under mutual NDA."
       >
         {modalSuccess ? (
           <div className="py-6 text-center space-y-3">
             <div className="w-12 h-12 rounded-full bg-[#ECFDF5] text-emerald-600 flex items-center justify-center mx-auto">
               <CheckIcon size={24} />
             </div>
-            <h4 className="text-lg font-bold text-[#111827]">
-              Scoping Consultation Reserved
+            <h4 className="text-lg font-bold text-[#0B1220]">
+              Scoping Request Received
             </h4>
-            <p className="text-xs text-[#4B5563] leading-relaxed max-w-sm mx-auto">
-              Thank you, <span className="font-semibold text-[#111827]">{modalName}</span>. Our lead offensive researcher will send you an invite and scoping document within 4 business hours.
+            <p className="text-xs text-[#475569] leading-relaxed max-w-sm mx-auto">
+              Thank you, <span className="font-semibold text-[#0B1220]">{modalName}</span>. We will review your scope and reply within one business day with next steps and a calendar link.
             </p>
             <div className="pt-4">
               <Button
@@ -204,7 +214,7 @@ export const App: React.FC = () => {
 
             <Input
               label="Your Name"
-              placeholder="e.g. Vikram Mehta"
+              placeholder="e.g. Priya Nair"
               required
               value={modalName}
               onChange={(e) => setModalName(e.target.value)}
@@ -213,7 +223,7 @@ export const App: React.FC = () => {
             <Input
               label="Work Email"
               type="email"
-              placeholder="e.g. vikram@fintrack.io"
+              placeholder="e.g. priya@yourcompany.com"
               required
               value={modalEmail}
               onChange={(e) => setModalEmail(e.target.value)}
@@ -221,7 +231,7 @@ export const App: React.FC = () => {
 
             <Input
               label="Company Name"
-              placeholder="e.g. FinTrack Technologies"
+              placeholder="e.g. Your Company Pvt. Ltd."
               required
               value={modalCompany}
               onChange={(e) => setModalCompany(e.target.value)}
@@ -230,6 +240,7 @@ export const App: React.FC = () => {
             <Select
               label="Primary Service Required"
               options={[
+                { label: 'Complete Vulnerability Analysis', value: 'Complete Vulnerability Analysis' },
                 { label: 'Web Application Pentest', value: 'Web Application Pentesting' },
                 { label: 'API Security Testing', value: 'API Security Testing' },
                 { label: 'Cloud Infrastructure & IAM Review', value: 'Cloud Infrastructure Review' },
@@ -241,10 +252,18 @@ export const App: React.FC = () => {
               onChange={(e) => setModalServiceInterest(e.target.value)}
             />
 
+            <DomainScopeFields
+              baseDomain={modalBaseDomain}
+              onBaseDomainChange={setModalBaseDomain}
+              additionalSubdomains={modalSubdomains}
+              onAdditionalSubdomainsChange={setModalSubdomains}
+              compact
+            />
+
             <Textarea
               label="Target Scope Notes (Optional)"
               rows={2}
-              placeholder="Domains, staging URLs, endpoints count, or compliance target date..."
+              placeholder="Staging URLs, user roles, or target audit window..."
               value={modalNotes}
               onChange={(e) => setModalNotes(e.target.value)}
             />
@@ -255,8 +274,8 @@ export const App: React.FC = () => {
               </Button>
             </div>
 
-            <div className="text-center text-[10px] text-[#6B7280]">
-              Mutual NDA included automatically · Strictly confidential
+            <div className="text-center text-[10px] text-[#64748B]">
+              Mutual NDA before testing starts · Strictly confidential
             </div>
           </form>
         )}

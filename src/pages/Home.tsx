@@ -1,5 +1,6 @@
 import React from 'react';
 import { Hero } from '../components/home/Hero';
+import { VulnTicker } from '../components/home/VulnTicker';
 import { TrustStrip } from '../components/home/TrustStrip';
 import { StatsRow } from '../components/home/StatsRow';
 import { ServicesGrid } from '../components/home/ServicesGrid';
@@ -16,20 +17,22 @@ export interface HomeProps {
   onBookPentest: () => void;
   onNavigateContact: () => void;
   onNavigateServices: () => void;
+  onNavigateMethodology: () => void;
 }
 
 export const Home: React.FC<HomeProps> = ({
   onSelectService,
   onBookPentest,
   onNavigateContact,
-  onNavigateServices,
+  onNavigateMethodology,
 }) => {
   return (
     <div className="w-full">
       <Hero
         onBookPentest={onBookPentest}
-        onExploreServices={onNavigateServices}
+        onSeeHowWeWork={onNavigateMethodology}
       />
+      <VulnTicker />
       <TrustStrip />
       <StatsRow />
       <ServicesGrid onSelectService={onSelectService} />

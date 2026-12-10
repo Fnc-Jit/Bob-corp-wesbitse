@@ -1,11 +1,10 @@
 import {
   ServiceItem,
   WorkflowStep,
-  TestimonialItem,
   FaqItem,
   PricingPlan,
   TeamMember,
-  NavSection
+  NavSection,
 } from '../types';
 
 export const NAVIGATION_DATA: Record<string, NavSection> = {
@@ -13,49 +12,63 @@ export const NAVIGATION_DATA: Record<string, NavSection> = {
     title: 'Services',
     items: [
       {
+        title: 'Complete Vulnerability Analysis',
+        description:
+          'Our end-to-end assessment: discovery, scanning, manual validation, exploitation proof, and a prioritised fix plan.',
+        href: '#methodology',
+        iconName: 'shield',
+        badge: 'Core',
+      },
+      {
         title: 'Web Application Pentesting',
-        description: 'Comprehensive black/grey box audits targeting OWASP Top 10, IDOR, and logic flaws.',
+        description:
+          "Manual testing of your application's logic, authentication, sessions, and data handling against the OWASP Top 10 and beyond.",
         href: '#services',
         iconName: 'globe',
         badge: 'Popular',
       },
       {
         title: 'API Security Testing',
-        description: 'Rigorous inspection of REST, GraphQL, and gRPC endpoints for broken authorization and data leaks.',
+        description:
+          'REST, GraphQL, and gRPC endpoints tested for broken authorization, excessive data exposure, mass assignment, and abuse of business logic.',
         href: '#services',
         iconName: 'code',
       },
       {
         title: 'Cloud & Infrastructure Review',
-        description: 'Configuration audits, IAM privilege escalations, and container escape assessments across AWS/GCP.',
+        description:
+          'Configuration and identity review of your AWS, GCP, or Azure environment, including IAM privilege paths, storage exposure, and container security.',
         href: '#services',
         iconName: 'cloud',
       },
       {
         title: 'Network Penetration Testing',
-        description: 'Perimeter and internal Active Directory attack simulations to identify lateral movement pathways.',
+        description:
+          'External and internal testing to show how an attacker could move from one foothold to your critical systems.',
         href: '#services',
         iconName: 'server',
       },
       {
         title: 'Continuous Vulnerability Assessment',
-        description: 'AI-assisted threat surface discovery combined with human-verified risk scoring.',
+        description:
+          'Ongoing discovery and monitoring of your public attack surface, with every alert reviewed by a human before it reaches you.',
         href: '#services',
         iconName: 'target',
-        badge: 'New',
       },
       {
         title: 'Red Teaming & Adversary Simulation',
-        description: 'Goal-driven red team exercises testing SOC detection, employee phishing resistance, and response.',
+        description:
+          'Goal-driven exercises that test how well your people, processes, and detection hold up against a realistic attacker.',
         href: '#services',
         iconName: 'terminal',
       },
     ],
     featured: {
-      title: 'Automated Recon, Human Triage',
-      description: 'See how Bob Corp combines AI scanning speeds with OSCP-certified manual validation to eliminate false positives.',
-      linkText: 'Explore our testing methodology',
-      href: '#workflow',
+      title: 'Automated Discovery, Manual Validation',
+      description:
+        'See how Kasaat combines automated surface mapping with hands-on manual testing so every finding in your report is real and reproducible.',
+      linkText: 'See our 8-phase methodology',
+      href: '#methodology',
     },
   },
   solutions: {
@@ -63,25 +76,29 @@ export const NAVIGATION_DATA: Record<string, NavSection> = {
     items: [
       {
         title: 'Startups & Fast-Moving Teams',
-        description: 'Rapid turnaround pentests packaged for seed and Series A compliance deadlines.',
+        description:
+          'Structured domain-based pentests with transparent pricing for product launches and customer security reviews.',
         href: '#pricing',
         iconName: 'zap',
       },
       {
         title: 'SMEs & High-Growth Scaleups',
-        description: 'Quarterly retainers covering cloud migrations, product releases, and partner vendor reviews.',
+        description:
+          'Ongoing retainers covering frequent product releases, cloud changes, and vendor security assessments.',
         href: '#pricing',
         iconName: 'layers',
       },
       {
         title: 'Enterprises & FinTech',
-        description: 'Rigorous security reviews engineered to meet stringent RBI, SEBI, and SOC 2 requirements.',
+        description:
+          'Custom-scoped security testing across complex applications, cloud estates, internal networks, and adversary simulations.',
         href: '#pricing',
         iconName: 'shield',
       },
       {
-        title: 'Compliance & Audit Readiness',
-        description: 'Certified pentest reports designed specifically for ISO 27001, SOC 2, and PCI-DSS 4.0 audits.',
+        title: 'Audit & Compliance Evidence',
+        description:
+          'Reports structured with scope, methodology, findings, and retest results to support your ISO 27001, SOC 2, and PCI DSS evidence needs.',
         href: '#compliance',
         iconName: 'file-text',
       },
@@ -91,28 +108,32 @@ export const NAVIGATION_DATA: Record<string, NavSection> = {
     title: 'Resources',
     items: [
       {
-        title: 'Sample Pentest Report',
-        description: 'Download an anonymized executive and technical findings report with remediation guides.',
-        href: '#contact',
-        iconName: 'file-text',
+        title: 'Complete Vulnerability Analysis',
+        description:
+          'Step-by-step walkthrough of our eight phases from scoping and discovery to retest and closure.',
+        href: '#methodology',
+        iconName: 'terminal',
+      },
+      {
+        title: 'Domain Pricing & Subdomain Guide',
+        description:
+          'See how ₹40,000 base domain + ₹10,000 per additional subdomain pricing works and what counts as a subdomain.',
+        href: '#pricing',
+        iconName: 'layers',
       },
       {
         title: 'Vulnerability Severity Matrix',
-        description: 'How we calculate risk utilizing CVSS v3.1 adjusted for real-world exploitability.',
+        description:
+          'How we score risk using CVSS v3.1 adjusted for exploitability, data exposure, and real-world business impact.',
         href: '#faq',
         iconName: 'activity',
       },
       {
-        title: 'API Pentesting Checklist',
-        description: 'The top 25 checks our security researchers run on production microservices.',
-        href: '#services',
-        iconName: 'code',
-      },
-      {
-        title: 'Security Advisory Blog',
-        description: 'Deep dives from our Bengaluru red team into zero-days and emerging breach vectors.',
-        href: '#about',
-        iconName: 'terminal',
+        title: 'Request a Scoping Call',
+        description:
+          'Share your base domain and in-scope subdomains to confirm scope, timeline, and pricing before testing begins.',
+        href: '#contact',
+        iconName: 'file-text',
       },
     ],
   },
@@ -120,26 +141,30 @@ export const NAVIGATION_DATA: Record<string, NavSection> = {
     title: 'Company',
     items: [
       {
-        title: 'About Bob Corp',
-        description: 'Our Bengaluru origins, offensive security philosophy, and ethical testing standards.',
+        title: 'About Kasaat',
+        description:
+          'Our Bengaluru origins, offensive security philosophy, and engineering-first reporting standards.',
         href: '#about',
         iconName: 'users',
       },
       {
-        title: 'Security Researchers & Team',
-        description: 'Meet our CREST, OSCP, and CISSP-accredited penetration testers.',
+        title: 'Our Security Team',
+        description:
+          'Meet the offensive security practitioners and researchers leading every engagement.',
         href: '#about',
         iconName: 'shield',
       },
       {
-        title: 'Responsible Disclosure Policy',
-        description: 'Our ethical commitments, safe harbor guidelines, and confidentiality pledge.',
+        title: 'Data Protection & Safe Testing',
+        description:
+          'Mutual NDAs, isolated per-client workspaces, least-privilege access, and post-engagement data deletion.',
         href: '#data-privacy',
         iconName: 'lock',
       },
       {
         title: 'Contact Security Team',
-        description: 'Direct communication channels for scoping calls and emergency security reviews.',
+        description:
+          'Direct communication channels for scoping inquiries, larger scopes, and custom assessments.',
         href: '#contact',
         iconName: 'map-pin',
       },
@@ -147,265 +172,449 @@ export const NAVIGATION_DATA: Record<string, NavSection> = {
   },
 };
 
+export const METHODOLOGY_PHASES = [
+  {
+    number: '01',
+    title: 'Scoping & authorization',
+    summary:
+      'We confirm your base domain and which subdomains are in scope. Everything not listed is out of bounds.',
+    description:
+      'We confirm your base domain and which subdomains are in scope. Everything not listed is out of bounds. We agree on testing windows, systems to avoid, and who to call if something breaks. Testing begins only after we have signed a mutual NDA and a written authorization.',
+  },
+  {
+    number: '02',
+    title: 'Discovery & mapping',
+    summary:
+      'We build an inventory of everything in scope the way an outsider would see it.',
+    description:
+      'We build a picture of your attack surface the way an outsider would see it: subdomains and DNS records, open ports and services, technologies and versions, login pages and hidden paths, API endpoints, and third-party components. The result is an inventory of everything in scope, including assets your team may have forgotten.',
+  },
+  {
+    number: '03',
+    title: 'Automated vulnerability scanning',
+    summary:
+      'Automated sweeps provide breadth across known weaknesses, treated strictly as leads.',
+    description:
+      'We run scanners across the mapped surface to cover known weaknesses quickly: outdated software, missing security headers, weak TLS settings, exposed files, and common misconfigurations. This gives breadth. Scanner output is treated as a list of leads, never as findings.',
+  },
+  {
+    number: '04',
+    title: 'Manual testing & validation',
+    summary:
+      'A human tester works through each lead and tests logic, access control, and edge cases.',
+    description:
+      'This is where most of the value is. A human tester works through each lead and then goes beyond the scanner: testing authentication and session handling, access control between roles and between customers, input handling (injection and cross-site scripting), file uploads, business logic such as pricing or workflow abuse, and API behaviour. Each issue is confirmed with a safe proof-of-concept. If we cannot reproduce it, it does not go in the report.',
+  },
+  {
+    number: '05',
+    title: 'Exploitation & impact analysis',
+    summary:
+      'We demonstrate real-world impact safely and check how low-severity issues chain together.',
+    description:
+      'For confirmed issues we show what an attacker could actually achieve: read another customer\'s data, take over an account, escalate privileges, or reach internal systems. We also check whether low-severity issues can be chained into something serious. We do this carefully and within the agreed rules, and we do not damage data or disrupt service.',
+  },
+  {
+    number: '06',
+    title: 'Risk rating & prioritisation',
+    summary:
+      'Findings are scored with CVSS v3.1 and adjusted for your environment and business context.',
+    description:
+      'Each finding is scored with CVSS v3.1, then adjusted for your context: how easy it is to exploit, what data is exposed, and whether the asset is public. You get a clear order of work: fix these first, then these, then these.',
+  },
+  {
+    number: '07',
+    title: 'Reporting & remediation guidance',
+    summary:
+      'Executive summary, reproducible technical detail, concrete fixes, and an engineering walkthrough call.',
+    description:
+      'You receive an executive summary for leadership and auditors, and a technical section with, for every finding, the affected URL or component, step-by-step reproduction, evidence, business impact, and a specific fix (with code or configuration examples where possible). We then walk your engineers through the report on a call.',
+  },
+  {
+    number: '08',
+    title: 'Retest & closure',
+    summary:
+      'After fixes are applied, we re-test every finding and issue an updated closure report.',
+    description:
+      'After you apply fixes, we re-test every finding and mark each as fixed, partially fixed, or still open, and issue an updated report. This is how you prove to customers and auditors that the issues were resolved.',
+  },
+];
+
+export const WHAT_YOU_RECEIVE = [
+  'Executive summary (plain language)',
+  'Technical findings with reproduction steps and evidence',
+  'Severity-ranked remediation plan',
+  'Scope and coverage statement (what was tested, what was not)',
+  'Walkthrough call with your engineers',
+  'Retest and updated report',
+];
+
+export const WHAT_WE_DONT_DO = [
+  'We do not test anything outside the written scope.',
+  'We do not run denial-of-service attacks unless explicitly agreed.',
+  'We do not keep or share your data after the engagement ends beyond what is agreed in the NDA.',
+  'We do not pad reports with unverified scanner output.',
+];
+
 export const SERVICES_DATA: ServiceItem[] = [
+  {
+    id: 'complete-vulnerability-analysis',
+    title: 'Complete Vulnerability Analysis',
+    category: 'Full Assessment',
+    iconName: 'shield',
+    deliveryTime: 'Typical: 1 - 2 Weeks',
+    bestFor: 'Best for: startups, SaaS teams, and businesses preparing for a launch or security review',
+    targetAudience:
+      'Startups, SaaS companies, and growing businesses preparing for an audit, a launch, or a customer security review.',
+    shortDescription:
+      'A structured, end-to-end assessment of your domain and its in-scope subdomains. We find what is exposed, test how it can be abused, prove which issues are real, and tell you exactly how to fix them.',
+    fullDescription:
+      'A structured, end-to-end assessment of your domain and its in-scope subdomains. We find what is exposed, test how it can be abused, prove which issues are real, and tell you exactly how to fix them.',
+    howWeTest:
+      'Every domain goes through our full eight-phase vulnerability analysis: scoping and authorization, attack surface discovery and mapping, automated vulnerability scanning for leads, deep manual testing and validation, safe exploitation and impact analysis, CVSS v3.1 risk rating, reporting with a walkthrough call, and a free retest after fixes.',
+    pricingNote:
+      'Priced per domain: ₹40,000 for the base domain, ₹10,000 per additional subdomain. More than 5 additional subdomains, contact us.',
+    methodology: METHODOLOGY_PHASES.map((p) => `Phase ${p.number} — ${p.title}: ${p.summary}`),
+    deliverables: [
+      'Executive summary (plain language)',
+      'Technical findings with reproduction steps and evidence',
+      'Severity-ranked remediation plan',
+      'Scope & coverage statement (what was tested, what was not)',
+      'Free retest and updated report',
+    ],
+    scopeChecklist: [
+      'Base domain (e.g. yourcompany.com)',
+      'List of additional subdomains in scope (₹10,000 per additional subdomain)',
+      'Test accounts for each user role',
+      'Testing windows and off-limits systems',
+    ],
+    sampleFindings: [
+      {
+        severity: 'Critical',
+        title: 'Broken Object Level Authorization (BOLA) Across Tenant Workspaces',
+        description:
+          'Authenticated requests to an export endpoint accepted arbitrary tenant identifiers without verifying workspace membership, exposing another customer account’s records.',
+      },
+      {
+        severity: 'High',
+        title: 'Workflow Approval Bypass in Multi-Step Billing Flow',
+        description:
+          'Skipping an intermediate confirmation step allowed a standard user session to trigger privileged billing state changes directly via the backend endpoint.',
+      },
+    ],
+  },
   {
     id: 'web-app-pentest',
     title: 'Web Application Pentesting',
     category: 'Applications',
     iconName: 'globe',
-    deliveryTime: '5 - 10 Business Days',
-    targetAudience: 'SaaS platforms, customer portals, single-page applications, and e-commerce architectures.',
-    shortDescription: 'Deep manual exploitation of web applications beyond automated scans. We locate authentication flaws, complex IDORs, and business logic bugs.',
-    fullDescription: 'Our Web Application Penetration Testing service combines AI-assisted surface discovery with rigorous manual exploit chaining. We simulate real-world attackers attempting to compromise tenant data, manipulate pricing or financial logic, and bypass Multi-Factor Authentication. Every finding is triaged manually to deliver zero false positives.',
+    deliveryTime: 'Typical: 5 - 10 Business Days',
+    bestFor: 'Best for: SaaS products, customer portals, e-commerce',
+    targetAudience:
+      'SaaS platforms, customer portals, single-page applications, and e-commerce architectures.',
+    shortDescription:
+      "Manual testing of your application's logic, authentication, sessions, and data handling against the OWASP Top 10 and beyond.",
+    fullDescription:
+      'Our Web Application Penetration Testing service combines automated surface discovery with hands-on manual exploit testing. We simulate real attackers attempting to compromise tenant data, manipulate pricing or workflow logic, and bypass authentication controls. Every finding in the report is verified manually with reproduction steps.',
+    howWeTest:
+      "We use your application the way a customer would, then the way an attacker would. We log in as each role (admin, user, auditor) and check whether one can read or change another's data, bypass approval steps, or hijack a session. Automated scanners are used for coverage, but every issue in the report was confirmed by a person.",
+    pricingNote:
+      'Per domain: ₹40,000 base, ₹10,000 per additional subdomain. More than 5, contact us.',
     methodology: [
       'OWASP Web Security Testing Guide (WSTG v4.2) methodology',
       'Session management and JWT vulnerability inspection',
       'Role-based access control and multi-tenant isolation tests',
       'Server-Side Request Forgery (SSRF) and Deserialization attacks',
-      'Client-side injection: DOM XSS, prototype pollution, CORS bypass'
+      'Client-side injection: DOM XSS, prototype pollution, CORS bypass',
     ],
     deliverables: [
-      'Executive Summary for board members, auditors, and customers',
-      'Technical Vulnerability Dossier with step-by-step reproduction scripts',
+      'Executive Summary for leadership and auditors',
+      'Technical Vulnerability Dossier with step-by-step reproduction',
       'Developer remediation instructions with safe code examples',
-      'Free 30-day verification retest and signed Certificate of Testing'
+      'Free retest and updated closure report',
     ],
     scopeChecklist: [
       'Target web domains & subdomains',
       'Authenticated user roles (Admin, User, Auditor)',
       'API endpoints utilized by front-end clients',
-      'Single sign-on (SSO) and OAuth integration flows'
+      'Single sign-on (SSO) and OAuth integration flows',
     ],
     sampleFindings: [
       {
         severity: 'Critical',
         title: 'Broken Object Level Authorization (BOLA) in User Profile Export',
-        description: 'Tenant identifiers in the /api/v1/export route allowed arbitrary export of other companies sensitive PII data without token validation.'
+        description:
+          'Tenant identifiers in the /api/v1/export route allowed arbitrary export of other companies sensitive PII data without token validation.',
       },
       {
         severity: 'High',
         title: 'Stored Cross-Site Scripting (XSS) via SVG Avatar Upload',
-        description: 'Lack of XML sanitization during avatar upload allowed execution of malicious script in administrative session contexts.'
+        description:
+          'Lack of XML sanitization during avatar upload allowed execution of malicious script in administrative session contexts.',
       },
       {
         severity: 'Medium',
         title: 'Weak Cryptographic Key Derivation in Session Cookie',
-        description: 'Session cookie generation utilized a static salt allowing offline HMAC cracking within 48 hours.'
-      }
-    ]
+        description:
+          'Session cookie generation utilized a static salt allowing offline HMAC cracking within 48 hours.',
+      },
+    ],
   },
   {
     id: 'api-security',
     title: 'API Security Testing',
     category: 'Endpoints & Microservices',
     iconName: 'code',
-    deliveryTime: '3 - 7 Business Days',
-    targetAudience: 'FinTech APIs, mobile application backends, GraphQL endpoints, and external developer platforms.',
-    shortDescription: 'Systematic testing of REST, GraphQL, and gRPC endpoints against the OWASP API Top 10, data scraping vectors, and authorization exploits.',
-    fullDescription: 'Modern APIs power crucial mobile apps and integrations, yet frequently leak excessive data or fail to validate object ownership. We reverse-engineer your schema, execute fuzzing on undocumented parameters, and test rate-limiting thresholds to protect your core data pipelines.',
+    deliveryTime: 'Typical: 3 - 7 Business Days',
+    bestFor: 'Best for: mobile backends, partner integrations, microservices',
+    targetAudience:
+      'FinTech APIs, mobile application backends, GraphQL endpoints, and external developer platforms.',
+    shortDescription:
+      'REST, GraphQL, and gRPC endpoints tested for broken authorization, excessive data exposure, mass assignment, and abuse of business logic.',
+    fullDescription:
+      'Modern APIs power crucial mobile apps and integrations, yet frequently leak excessive data or fail to validate object ownership. We inspect your schema, test undocumented parameters, check authorization between roles and objects, and verify rate-limiting thresholds to protect your core data pipelines.',
+    howWeTest:
+      'We start from your API specification (or build one by observing traffic) and test every endpoint for authentication gaps, broken object-level authorization, excessive data in responses, mass assignment, and missing rate limits. For GraphQL, we also test query depth, batching, and introspection exposure.',
+    pricingNote:
+      'APIs hosted on your domain or its subdomains are priced per the domain model. Large or multi-service APIs: contact us.',
     methodology: [
       'OWASP API Security Top 10 comprehensive coverage',
       'Mass assignment and parameter pollution testing',
       'Token tampering, expiration, and replay attack verification',
       'GraphQL introspection abuse, batch query attacks, and circular references',
-      'Automated schema fuzzing backed by manual parameter manipulation'
+      'Automated schema fuzzing backed by manual parameter manipulation',
     ],
     deliverables: [
       'API Security Posture Report with endpoints mapped to CVSS scores',
       'Postman / cURL exploit reproduction kits for engineering teams',
       'Rate-limiting and WAF configuration recommendations',
-      'Retest confirmation report for API compliance verification'
+      'Retest confirmation report after fixes',
     ],
     scopeChecklist: [
       'OpenAPI (Swagger) specification or Postman collections',
       'Staging / sandbox environment base URLs',
       'Test credentials for distinct permission tiers',
-      'Third-party webhook endpoints in scope'
+      'Third-party webhook endpoints in scope',
     ],
     sampleFindings: [
       {
         severity: 'Critical',
         title: 'Mass Assignment Leading to Privilege Escalation',
-        description: 'Submitting {"role": "superadmin"} inside PUT /api/v2/users allowed standard users to grant themselves full system tenancy.'
+        description:
+          'Submitting {"role": "superadmin"} inside PUT /api/v2/users allowed standard users to grant themselves full system tenancy.',
       },
       {
         severity: 'High',
         title: 'GraphQL Nested Query Denial of Service',
-        description: 'Lack of query depth limiting permitted recursively circular queries that consumed 100% database CPU pool.'
-      }
-    ]
+        description:
+          'Lack of query depth limiting permitted recursively circular queries that consumed 100% database CPU pool.',
+      },
+    ],
   },
   {
     id: 'cloud-infrastructure',
     title: 'Cloud & Infrastructure Review',
     category: 'Cloud Security',
     iconName: 'cloud',
-    deliveryTime: '5 - 12 Business Days',
-    targetAudience: 'AWS, GCP, and Azure cloud estates, Kubernetes clusters, and containerized architectures.',
-    shortDescription: 'In-depth posture assessment of cloud architecture, IAM roles, Kubernetes RBAC, and storage configurations to prevent data exposure.',
-    fullDescription: 'Cloud security is primarily an identity and misconfiguration problem. We analyze your control plane, evaluate IAM policies for toxic combinations that allow privilege escalation, check storage buckets for unintended public access, and review container orchestrators for breakout vulnerabilities.',
+    deliveryTime: 'Typical: 5 - 12 Business Days',
+    bestFor: 'Best for: teams that have recently migrated or scaled on AWS/GCP/Azure',
+    targetAudience:
+      'AWS, GCP, and Azure cloud estates, Kubernetes clusters, and containerized architectures.',
+    shortDescription:
+      'Configuration and identity review of your AWS, GCP, or Azure environment, including IAM privilege paths, storage exposure, and container security.',
+    fullDescription:
+      'Cloud security is primarily an identity and misconfiguration problem. We analyze your control plane, evaluate IAM policies for privilege escalation paths, check storage buckets for unintended public access, and review container orchestrators for breakout risks.',
+    howWeTest:
+      'With read-only access, we review identity and access policies, storage permissions, network rules, secrets handling, and container configuration, then map how a stolen credential could be chained into broader access.',
+    pricingNote: 'Contact us. Cloud scope depends on the size of the environment.',
     methodology: [
       'CIS Benchmarks for AWS, GCP, and Microsoft Azure',
       'Identity & Access Management (IAM) privilege escalation graphing',
       'Kubernetes cluster security: kubelet, RBAC, pod security admission',
       'Cloud metadata service (IMDSv2) SSRF vector exploitation',
-      'Secrets sprawl analysis across environment configs and CI/CD pipelines'
+      'Secrets sprawl analysis across environment configs and CI/CD pipelines',
     ],
     deliverables: [
       'Cloud Architecture Risk Matrix categorized by cloud provider',
       'Terraform / CloudFormation remediation templates',
       'Least-privilege IAM policy recommendation rulesets',
-      'Attestation letter for cloud audit compliance'
+      'Scope & coverage summary for audit evidence',
     ],
     scopeChecklist: [
       'Read-only Cloud Audit IAM credentials / Cross-account roles',
       'Active VPCs, subnets, and Kubernetes cluster endpoints',
       'Serverless functions (Lambda / Cloud Functions)',
-      'Object storage repositories (S3, GCS, Blob)'
+      'Object storage repositories (S3, GCS, Blob)',
     ],
     sampleFindings: [
       {
         severity: 'Critical',
         title: 'Privilege Escalation via iam:PassRole to EC2 Instance',
-        description: 'A developer IAM role had permission to attach a high-privilege Administrator role to newly provisioned EC2 instances.'
+        description:
+          'A developer IAM role had permission to attach a high-privilege Administrator role to newly provisioned EC2 instances.',
       },
       {
         severity: 'High',
         title: 'Publicly Readable S3 Bucket with Customer Invoices',
-        description: 'Misconfigured bucket ACL allowed unauthenticated GET requests to /invoices/* containing customer banking records.'
-      }
-    ]
+        description:
+          'Misconfigured bucket ACL allowed unauthenticated GET requests to /invoices/* containing customer banking records.',
+      },
+    ],
   },
   {
     id: 'network-pentest',
     title: 'Network Penetration Testing',
     category: 'Networks',
     iconName: 'server',
-    deliveryTime: '5 - 10 Business Days',
-    targetAudience: 'Corporate networks, data centers, branch offices, and hybrid cloud-on-prem architectures.',
-    shortDescription: 'Perimeter exposure testing and internal network attacks simulating a rogue insider or compromised workstation to map lateral movement.',
-    fullDescription: 'We assess external perimeters for exposed remote access gateways, unpatched network appliances, and weak SSL/TLS services. Internally, we evaluate Active Directory configurations, Kerberos attack paths, pass-the-hash opportunities, and network segmentation controls.',
+    deliveryTime: 'Typical: 5 - 10 Business Days',
+    bestFor: 'Best for: companies with offices, VPNs, or on-premise servers',
+    targetAudience:
+      'Corporate networks, data centers, branch offices, and hybrid cloud-on-prem architectures.',
+    shortDescription:
+      'External and internal testing to show how an attacker could move from one foothold to your critical systems.',
+    fullDescription:
+      'We assess external perimeters for exposed remote access gateways, unpatched network appliances, and weak SSL/TLS services. Internally, we evaluate Active Directory configurations, Kerberos attack paths, lateral movement opportunities, and network segmentation controls.',
+    howWeTest:
+      'From the outside we identify exposed services and test them for weak configuration and known flaws. For internal testing, we start from the position of a compromised workstation or visitor and see how far an attacker can get.',
+    pricingNote: 'Contact us.',
     methodology: [
       'NIST SP 800-115 Technical Guide to Information Security Testing',
       'Active Directory reconnaissance (BloodHound, Kerberoasting, AS-REP roasting)',
       'Subnet scanning and unauthenticated service identification',
       'VPN, SSH, and RDP brute-force resilience analysis',
-      'VLAN and network segmentation validation tests'
+      'VLAN and network segmentation validation tests',
     ],
     deliverables: [
       'Network Perimeter Attack Surface Analysis',
       'Internal Active Directory Vulnerability Graph',
       'Firewall rule and segmentation hardening guidance',
-      'Executive Summary with prioritized remediations'
+      'Executive Summary with prioritized remediations',
     ],
     scopeChecklist: [
       'CIDR IP ranges for external perimeter',
       'Internal IP subnets or jump-box appliance access',
       'Exempt critical IP addresses (scanners, PBX, medical systems)',
-      'Authorized testing windows (off-peak hours if required)'
+      'Authorized testing windows (off-peak hours if required)',
     ],
     sampleFindings: [
       {
         severity: 'High',
         title: 'Active Directory Kerberoasting via Service Principal Name',
-        description: 'A service account with SPN set was cracked offline due to a weak 8-character password, granting Domain Admin credentials.'
+        description:
+          'A service account with SPN set was cracked offline due to a weak 8-character password, granting Domain Admin credentials.',
       },
       {
         severity: 'Medium',
         title: 'Exposed Management Interface (iLO / IPMI) on External IP',
-        description: 'A baseboard management controller was accessible publicly with default manufacturer credentials.'
-      }
-    ]
+        description:
+          'A baseboard management controller was accessible publicly with default manufacturer credentials.',
+      },
+    ],
   },
   {
     id: 'vulnerability-assessment',
     title: 'Continuous Vulnerability Assessment',
     category: 'Continuous Assurance',
     iconName: 'target',
-    deliveryTime: 'Monthly / Quarterly Cadence',
-    targetAudience: 'Engineering teams with continuous deployments, agile sprints, and fast-changing infrastructure.',
-    shortDescription: 'Continuous attack surface scanning augmented by human triage to eliminate false positives and catch regressions early.',
-    fullDescription: 'Static annual pentests leave gaps when your code deploys multiple times a week. Our continuous vulnerability assessment couples intelligent attack surface scanning with human security analyst validation. We discover new subdomains, detect newly disclosed CVEs within 24 hours, and alert your team with verified tickets.',
+    deliveryTime: 'Typical: Monthly / Quarterly Cadence',
+    bestFor: 'Best for: fast-shipping teams whose attack surface changes every sprint',
+    targetAudience:
+      'Engineering teams with continuous deployments, agile sprints, and fast-changing infrastructure.',
+    shortDescription:
+      'Ongoing discovery and monitoring of your public attack surface, with every alert reviewed by a human before it reaches you.',
+    fullDescription:
+      'Static annual pentests leave gaps when your code deploys multiple times a week. Our continuous vulnerability assessment couples attack surface monitoring with human security analyst validation. We discover new subdomains, track newly disclosed CVEs, and alert your team only after verifying what is real.',
+    howWeTest:
+      'We monitor your public domains, subdomains, and exposed services over time, flag new or changed assets, and have an analyst review every alert before it reaches you.',
+    pricingNote: 'Contact us.',
     methodology: [
-      'Automated continuous subdomain enumeration and DNS monitoring',
-      'Zero-day signature tracking against your published technology stack',
-      'Human analyst triage before every single notification',
-      'Differential delta reporting between code deployments'
+      'Continuous subdomain enumeration and DNS monitoring',
+      'CVE signature tracking against your published technology stack',
+      'Human analyst triage before every notification',
+      'Differential delta reporting between releases',
     ],
     deliverables: [
-      'Live vulnerability dashboard and Jira / Slack instant alerts',
-      'Monthly threat trend and remediation velocity report',
-      'Continuous compliance audit logs for auditor evidence requests'
+      'Verified vulnerability notifications via Slack / Jira',
+      'Monthly threat trend and remediation summary',
+      'Ongoing scope and coverage logs for audit evidence',
     ],
     scopeChecklist: [
       'Corporate apex domains',
       'Public IP allocations and ASN numbers',
-      'GitHub / GitLab organizations for secret leakage tracking'
+      'Public repositories or organizations for secret exposure checks',
     ],
     sampleFindings: [
       {
         severity: 'High',
         title: 'Staging Server Left Exposed Post-Sprint Release',
-        description: 'A staging environment containing database backups was mapped 4 hours after deployment without basic HTTP authentication.'
-      }
-    ]
+        description:
+          'A staging environment containing database backups was discovered after deployment without basic authentication.',
+      },
+    ],
   },
   {
     id: 'red-team',
     title: 'Red Team & Adversary Simulation',
     category: 'Threat Simulation',
     iconName: 'terminal',
-    deliveryTime: '3 - 6 Weeks',
-    targetAudience: 'Enterprises, banks, and mature security teams looking to benchmark SOC detection and response times.',
-    shortDescription: 'Realistic multi-stage attack simulations challenging your people, processes, and technology against targeted intrusion techniques.',
-    fullDescription: 'A comprehensive red team engagement tests your defensive team (Blue Team) in real-world scenarios. We build custom payloads, bypass EDR solutions, test spear-phishing resilience, and attempt to access pre-agreed "crown jewels" (e.g., customer databases, source code, production keys).',
+    deliveryTime: 'Typical: 3 - 6 Weeks',
+    bestFor: 'Best for: mature teams that want to test detection and response',
+    targetAudience:
+      'Enterprises, banks, and mature security teams looking to benchmark detection and response times.',
+    shortDescription:
+      'Goal-driven exercises that test how well your people, processes, and detection hold up against a realistic attacker.',
+    fullDescription:
+      'A red team engagement tests your defensive team in realistic scenarios. We agree on target objectives (such as reaching a specific system or dataset), test social engineering and technical controls, and measure how effectively your team detects and responds.',
+    howWeTest:
+      'We agree on a target (for example, access to a specific system or dataset) and attempt to reach it by any approved means, including phishing and lateral movement, while your defenders respond as normal. The goal is to measure detection and response, not just find bugs.',
+    pricingNote: 'Contact us.',
     methodology: [
       'MITRE ATT&CK framework mapping for all adversary actions',
-      'Custom C2 (Command & Control) infrastructure deployment',
-      'Phishing and credential harvesting campaigns',
-      'Endpoint Detection and Response (EDR) evasion testing',
-      'Lateral movement, privilege escalation, and exfiltration simulation'
+      'Approved Command & Control (C2) simulation',
+      'Phishing and credential resilience exercises',
+      'Detection and response (EDR / SIEM) evaluation',
+      'Lateral movement and privilege escalation simulation',
     ],
     deliverables: [
-      'Adversary Attack Narrative detailing minute-by-minute actions',
-      'Blue Team detection scoreboard with MITRE ATT&CK matrix overlay',
-      'Purple Team debrief workshop with engineering and SOC leaders'
+      'Adversary Attack Narrative detailing step-by-step actions',
+      'Detection & response review mapped to MITRE ATT&CK',
+      'Debrief workshop with engineering and security leaders',
     ],
     scopeChecklist: [
-      'Designated Crown Jewel target flags',
+      'Designated target objectives',
       'White-card contact list for emergency verification',
-      'Out-of-bounds infrastructure (production payment gateways, life-safety)'
+      'Out-of-bounds infrastructure (production payment gateways, life-safety)',
     ],
     sampleFindings: [
       {
         severity: 'Critical',
-        title: 'EDR Bypass via Custom In-Memory Reflective DLL Injection',
-        description: 'Our operator executed untrusted code on a corporate laptop undetected by enterprise EDR, leading to lateral move to Domain Controller.'
-      }
-    ]
-  }
+        title: 'Unmonitored Lateral Movement from Compromised Endpoint',
+        description:
+          'Simulated operator activity progressed from a workstation to internal services without triggering defensive alerts.',
+      },
+    ],
+  },
 ];
 
 export const STATS_DATA = [
   {
-    value: '14,800+',
-    label: 'Vulnerabilities Identified',
-    helper: 'Placeholder metric: 0 false positives delivered to engineering teams',
+    value: '100%',
+    label: 'Findings manually verified',
+    helper: 'No scanner output goes into a report unchecked',
   },
   {
-    value: '450+',
-    label: 'Cloud & Web Assets Audited',
-    helper: 'Placeholder metric: Across AWS, GCP, Azure, and on-premises datacenters',
+    value: '6',
+    label: 'Testing disciplines',
+    helper: 'Web, API, cloud, network, continuous, red team',
   },
   {
-    value: '< 72 hrs',
-    label: 'Median Delivery to Report',
-    helper: 'Placeholder metric: Rapid turnaround for urgent compliance & release windows',
+    value: 'Free',
+    label: 'Retest after fixes',
+    helper: 'Confirm your fixes at no extra cost',
   },
   {
-    value: '99.8%',
-    label: 'Client Retest Pass Rate',
-    helper: 'Placeholder metric: Supported with actionable code-level fixes and retesting',
+    value: '₹40,000',
+    label: 'Starting price per domain',
+    helper: '₹10,000 per additional subdomain',
   },
 ];
 
@@ -414,119 +623,125 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
     id: 'step-scope',
     number: '01',
     title: 'Scoping & Rules of Engagement',
-    duration: 'Day 1 - 2',
-    summary: 'Clear boundaries, authorized IP ranges, non-disclosure terms, and explicit testing agreements.',
-    details: 'We meet with your engineering leaders to pinpoint core risk surfaces, schedule testing hours to avoid production downtime, whitelist our Bengaluru testing IPs, and formalize custom Rules of Engagement (RoE).',
+    duration: 'Typical: Day 1 - 2',
+    summary:
+      'We confirm your base domain, in-scope subdomains, testing windows, and written authorization.',
+    details:
+      'We align with your engineering team on exact targets, off-limits systems, testing windows, and escalation contacts before a single test packet is sent.',
     actionItems: [
-      'Define in-scope domains, APIs, and critical business logic flows',
-      'Sign mutual NDA and safe-harbor authorized testing agreement',
-      'Provision test credentials across tiered privilege roles',
-      'Establish real-time Slack / Teams incident escalation channel'
+      'We confirm your base domain and the subdomains in scope.',
+      'We agree on testing windows, off-limits systems, and an emergency contact.',
+      'We sign a mutual NDA and a written authorization to test.',
+      'You provide test accounts for each user role.',
+      'We open a shared channel (Slack or Teams) for questions and urgent findings.',
     ],
-    deliverableBadge: 'Signed Scope & RoE Document'
+    deliverableBadge: 'Signed Scope & Rules of Engagement',
   },
   {
     id: 'step-recon',
     number: '02',
-    title: 'AI Recon & Deep Manual Testing',
-    duration: 'Day 3 - 7',
-    summary: 'Automated surface discovery combined with OSCP-certified manual exploit chaining.',
-    details: 'Our automated recon engine maps endpoints, technology stacks, and exposed parameters in minutes. Then, our senior security researchers execute deep manual testing to discover intricate business logic vulnerabilities, race conditions, and privilege escalation paths.',
+    title: 'Discovery, Analysis & Manual Testing',
+    duration: 'Typical: Day 3 - 7',
+    summary:
+      'Automated surface mapping and scanning for leads, followed by human validation and business-logic testing.',
+    details:
+      'We map your public attack surface, sweep for known weaknesses, and then spend the bulk of our time on hands-on manual testing of authentication, access controls, and business workflows.',
     actionItems: [
-      'Intelligent parameter fuzzing and hidden endpoint identification',
-      'Authentication and session token structure analysis',
-      'Multi-tenant cross-account isolation testing (IDOR / BOLA)',
-      'Immediate critical alert if high-risk vulnerabilities are found mid-test'
+      'We map what is actually exposed: pages, endpoints, parameters, technologies, and third-party services.',
+      'Automated tools sweep for known weaknesses and misconfigurations.',
+      'A human tester validates each result, discards false alarms, and attempts safe proof-of-exploitation.',
+      'We test the logic scanners cannot: access control, multi-tenant separation, business-flow abuse.',
+      'Critical issues are reported to you immediately, not saved for the final report.',
     ],
-    deliverableBadge: 'Real-time Triage Feed'
+    deliverableBadge: 'Live findings channel',
   },
   {
     id: 'step-report',
     number: '03',
-    title: 'Zero False-Positive Report',
-    duration: 'Day 8 - 9',
-    summary: 'Actionable executive summaries and developer-first remediation steps with exact PoCs.',
-    details: 'We write clear, evidence-backed reports. Every vulnerability includes CVSS 3.1 scoring, business impact analysis, curl/Python reproduction scripts, and specific code recommendations for your tech stack (Node, Go, Python, Java).',
+    title: 'Reporting',
+    duration: 'Typical: Day 8 - 9',
+    summary:
+      'Executive summary, reproducible technical detail, prioritised fixes, and a walkthrough call.',
+    details:
+      'Every confirmed issue is documented with exact reproduction steps, evidence, business impact, and concrete remediation guidance tailored to your stack.',
     actionItems: [
-      'Executive summary for non-technical leadership and auditors',
-      'Technical vulnerability breakdown with step-by-step reproduction',
-      'Remediation advisory with direct code patch examples',
-      '1-on-1 walkthrough video call with your engineering leads'
+      'Executive summary for leadership and auditors.',
+      'Technical detail for every finding: where it is, how to reproduce it, why it matters.',
+      'Prioritised remediation guidance with code-level examples where possible.',
+      'A walkthrough call with your engineers.',
     ],
-    deliverableBadge: 'Full Comprehensive Report PDF'
+    deliverableBadge: 'Full report (PDF)',
   },
   {
     id: 'step-retest',
     number: '04',
-    title: 'Retest & Certification',
-    duration: 'Within 30 Days',
-    summary: 'Complimentary verification of all resolved issues and an official Letter of Attestation.',
-    details: 'Once your development team applies the suggested fixes, our researchers re-execute exploit payloads to guarantee patches are effective. We then issue an updated report and an official Attestation of Penetration Testing suitable for enterprise clients and SOC 2 / ISO auditors.',
+    title: 'Retest & Closure',
+    duration: 'Within the retest window',
+    summary:
+      'You apply fixes; we re-test every finding and issue an updated report reflecting current status.',
+    details:
+      'Once your team patches the reported issues, our testers verify each fix directly and provide an updated report showing resolved findings for your records and auditors.',
     actionItems: [
-      'Review engineering patch commits and staging fixes',
-      'Re-execute targeted exploit payloads to confirm closure',
-      'Issue Updated Clean Pentest Report',
-      'Provide verifiable Certificate of Security Attestation'
+      'You fix; we re-test each finding.',
+      'Every finding is marked fixed, partially fixed, or still open.',
+      'You receive an updated report reflecting the current state.',
     ],
-    deliverableBadge: 'Signed Attestation Certificate'
-  }
-];
-
-export const COMPLIANCE_ITEMS = [
-  {
-    name: 'OWASP ASVS 4.0',
-    tag: 'Web & API Standard',
-    desc: 'Testing fully aligned with OWASP Top 10 and Application Security Verification Standard v4.0.',
-  },
-  {
-    name: 'ISO/IEC 27001',
-    tag: 'Security Management',
-    desc: 'Provides mandatory technical audit evidence for Annex A.12.6 technical vulnerability management.',
-  },
-  {
-    name: 'SOC 2 Type II',
-    tag: 'Trust Services Criteria',
-    desc: 'Satisfies auditor requirements for annual external penetration testing under CC7.1 security controls.',
-  },
-  {
-    name: 'PCI DSS 4.0',
-    tag: 'Payment Security',
-    desc: 'Aligned with Requirement 11.3 external and internal penetration testing standards.',
-  },
-  {
-    name: 'CERT-In Aligned',
-    tag: 'National Cyber Security',
-    desc: 'Strictly complies with the Indian Computer Emergency Response Team security testing guidelines.',
+    deliverableBadge: 'Updated report & closure letter',
   },
 ];
 
-export const TESTIMONIALS_DATA: TestimonialItem[] = [
+export const STANDARDS_ITEMS = [
   {
-    id: '1',
-    quote: 'Bob Corp uncovered a critical multi-tenant isolation flaw in our GraphQL API that automated scanners completely missed. Their PoC made fixing it straightforward within hours.',
-    author: 'Vikram Mehta',
-    title: 'VP of Engineering',
-    company: 'FinTrack Technologies',
-    industry: 'FinTech · Bengaluru',
-    statHighlight: 'Audit cleared in 4 days',
+    name: 'OWASP ASVS / Top 10',
+    tag: 'Web & API standard',
+    desc: 'Application and API testing aligned with the OWASP Top 10, API Top 10, and Application Security Verification Standard.',
   },
   {
-    id: '2',
-    quote: 'When preparing for our SOC 2 Type II audit, we needed a rigorous, no-fluff pentest report. Bob Corp’s engineers delivered an airtight report and verified our fixes in less than 48 hours.',
-    author: 'Ananya Sharma',
-    title: 'Head of Information Security',
-    company: 'CloudPulse Logistics',
-    industry: 'B2B Enterprise SaaS',
-    statHighlight: '100% remediation pass rate',
+    name: 'NIST SP 800-115',
+    tag: 'Technical testing guide',
+    desc: 'Structured planning, discovery, vulnerability validation, and reporting following NIST SP 800-115.',
   },
   {
-    id: '3',
-    quote: 'The difference with Bob Corp is human-led expertise. They did not just dump 500 scanner warnings on us; they filtered out all noise and handed our developers exact reproduction scripts.',
-    author: 'Rahul Sen',
-    title: 'Chief Technology Officer',
-    company: 'Apex Health Systems',
-    industry: 'Digital Health & Telemed',
-    statHighlight: 'Zero false positives',
+    name: 'MITRE ATT&CK',
+    tag: 'Adversary behaviour framework',
+    desc: 'Threat modeling and adversary simulation techniques mapped to real-world attacker tactics and procedures.',
+  },
+  {
+    name: 'CIS Benchmarks',
+    tag: 'Cloud and system hardening',
+    desc: 'Configuration and identity posture reviews benchmarked against CIS hardening standards for AWS, GCP, and Azure.',
+  },
+  {
+    name: 'CVSS v3.1',
+    tag: 'Severity scoring',
+    desc: 'Consistent severity scoring adjusted for real-world exploitability, data exposure, and business context.',
+  },
+];
+
+export const EXPECTATIONS_DATA = [
+  {
+    id: 'clear-reports',
+    tag: 'Reporting',
+    title: 'Clear reports',
+    summary: 'Every finding includes steps to reproduce it',
+    description:
+      'No unverified scanner dumps. Each confirmed issue includes the affected URL or component, step-by-step reproduction, evidence, business impact, and a severity rating.',
+  },
+  {
+    id: 'direct-access',
+    tag: 'Communication',
+    title: 'Direct access',
+    summary: 'You talk to the tester who found the issue',
+    description:
+      'We open a direct Slack or Teams channel during testing and walk your engineers through the final report on a call so nothing gets lost in translation.',
+  },
+  {
+    id: 'fixes-not-just-findings',
+    tag: 'Remediation',
+    title: 'Fixes, not just findings',
+    summary: 'Remediation guidance for your stack',
+    description:
+      'Every finding comes with prioritised, practical fix guidance — including code or configuration examples where possible — followed by a free retest once patched.',
   },
 ];
 
@@ -534,103 +749,165 @@ export const FAQ_DATA: FaqItem[] = [
   {
     id: 'faq-1',
     question: 'How do you determine the scope and pricing for a pentest?',
-    answer: 'Our pricing is transparent and tied directly to scope complexity: the number of web domains, distinct user privilege roles (e.g., admin vs. standard tenant), API endpoints, and cloud infrastructure size. We provide fixed-price quotes within 24 hours of an initial scoping discussion.',
-    category: 'Scoping & Pricing'
+    answer:
+      'Pricing is based on domains. The base domain is ₹40,000 and each additional subdomain is ₹10,000. For more than 5 additional subdomains, or for cloud, network, and red team work, we scope and quote individually after a short call.',
+    category: 'Scoping & Pricing',
   },
   {
     id: 'faq-2',
-    question: 'What is your typical turnaround time from scoping to final report?',
-    answer: 'Standard web application or API pentests are typically completed in 5 to 10 business days. Urgent compliance turnaround engagements can be expedited upon request. If a critical or high-risk vulnerability is discovered mid-test, we notify your team immediately via emergency alert without waiting for report finalization.',
-    category: 'Turnaround'
+    question: 'What is your typical turnaround?',
+    answer:
+      'Most single-domain engagements take about one to two weeks from kickoff to report, depending on size and how quickly we receive access. We confirm a timeline when we agree scope.',
+    category: 'Turnaround',
   },
   {
     id: 'faq-3',
-    question: 'What is included in the final pentest report?',
-    answer: 'You receive two comprehensive sections: an Executive Summary with visual risk metrics and compliance readiness status for board members and auditors, followed by a Technical Findings dossier for developers with CVSS v3.1 scoring, step-by-step reproduction steps (cURL scripts/screenshots), and remediation source code snippets.',
-    category: 'Deliverables'
+    question: 'What is included in the final report?',
+    answer:
+      'An executive summary, technical findings with reproduction steps and evidence, risk ratings, and a prioritised remediation plan with specific fixes. We also run a walkthrough call with your engineers.',
+    category: 'Deliverables',
   },
   {
     id: 'faq-4',
-    question: 'Do you charge extra for retesting resolved vulnerabilities?',
-    answer: 'No. Every standard engagement includes one complimentary retest within 30 days of the initial report delivery. Once your engineers deploy fixes to staging, our researchers verify that the vulnerabilities are properly closed and issue a revised report along with an official Attestation Certificate.',
-    category: 'Retesting'
+    question: 'Do you charge extra for retesting?',
+    answer:
+      'No. A retest after you apply fixes is included. We re-test each finding and issue an updated report.',
+    category: 'Retesting',
   },
   {
     id: 'faq-5',
-    question: 'How do you protect our confidential source code and client data?',
-    answer: 'We treat customer data with zero-compromise security: all test artifacts, logs, and reports are encrypted in transit (TLS 1.3) and at rest (AES-256) inside air-gapped per-client workspaces. Our security engineers sign strict mutual NDAs and adhere to the principle of least privilege. Any AI-assisted recon tools operate on abstracted telemetry without ingesting customer PII.',
-    category: 'Security & Privacy'
+    question: 'How do you protect our confidential data?',
+    answer:
+      'We sign an NDA before testing, restrict access to the testers on your engagement, keep each client’s data in a separate workspace, encrypt data in transit and at rest, and delete or return it at the end of the engagement as agreed.',
+    category: 'Security & Privacy',
   },
   {
     id: 'faq-6',
-    question: 'Are Bob Corp pentest reports accepted by external auditors (SOC 2, ISO 27001)?',
-    answer: 'Yes. Our reports are authored in full compliance with the AICPA SOC 2 guidelines, ISO 27001 Annex A requirements, and PCI DSS 4.0 Section 11.3. We also provide signed Letters of Attestation and auditor-ready summary decks that have been accepted by leading Big Four and global compliance assessors.',
-    category: 'Compliance'
-  }
+    question: 'Will auditors accept your reports?',
+    answer:
+      'Our reports document scope, method, findings, and retest results, which is the evidence auditors typically ask for. Acceptance is always the auditor’s decision, so if you have a specific auditor, share their requirements with us at scoping.',
+    category: 'Compliance',
+  },
+  {
+    id: 'faq-7',
+    question: 'What is included in a complete vulnerability analysis?',
+    answer:
+      'Eight phases: scoping, discovery, automated scanning, manual testing, exploitation and impact analysis, risk rating, reporting, and retest. See our methodology page for details.',
+    category: 'Methodology',
+  },
+  {
+    id: 'faq-8',
+    question: 'What counts as a subdomain?',
+    answer:
+      'Any separate hostname under your base domain, for example app., api., or admin.. Different pages or paths on one hostname are not separate subdomains.',
+    category: 'Scoping & Pricing',
+  },
+  {
+    id: 'faq-9',
+    question: 'What if I have more than 5 subdomains?',
+    answer:
+      'Contact us. Larger scopes are quoted individually so we can plan the work properly.',
+    category: 'Scoping & Pricing',
+  },
+  {
+    id: 'faq-10',
+    question: 'Is the price per domain or per application?',
+    answer:
+      'Per domain, with an additional charge for each extra subdomain in scope.',
+    category: 'Scoping & Pricing',
+  },
+  {
+    id: 'faq-11',
+    question: 'How is a vulnerability analysis different from a vulnerability scan?',
+    answer:
+      'A scan is automated and reports what a tool detected, including false alarms. An analysis adds manual testing, proof that each issue is real, impact assessment, prioritisation, and fix guidance.',
+    category: 'Methodology',
+  },
+  {
+    id: 'faq-12',
+    question: 'Will testing disrupt my live site?',
+    answer:
+      'We agree testing windows and off-limits systems up front, avoid destructive tests, and keep a direct channel open so we can pause immediately if something looks wrong. For sensitive production systems, we can test a staging copy.',
+    category: 'Operations',
+  },
+  {
+    id: 'faq-13',
+    question: 'What do you need from us to start?',
+    answer:
+      'Your base domain, the list of subdomains in scope, test accounts for each user role, and a named contact for the engagement.',
+    category: 'Operations',
+  },
+  {
+    id: 'faq-14',
+    question: 'Can you test cloud, network, or run a red team exercise?',
+    answer:
+      'Yes. These are scoped and priced individually. Contact us.',
+    category: 'Services',
+  },
 ];
 
 export const PRICING_PLANS: PricingPlan[] = [
   {
-    id: 'fixed-scope',
-    name: 'Fixed-Scope Pentest',
-    tagline: 'Ideal for annual compliance audits, launch readiness, and third-party vendor reviews.',
-    pricingLabel: 'Custom Scope',
-    pricingSubtext: 'Fixed one-time project fee based on application complexity',
-    idealFor: 'Early-stage startups and product teams needing SOC 2, ISO 27001, or client procurement clearance.',
-    popular: false,
+    id: 'per-domain',
+    name: 'Per-Domain Pentest',
+    badge: 'Transparent Pricing',
+    tagline:
+      'Ideal for single-domain audits, product launches, and customer security reviews with clear upfront scope.',
+    pricingLabel: 'From ₹40,000',
+    pricingSubtext: '₹10,000 per additional subdomain (more than 5: contact us)',
+    idealFor:
+      'Startups and product teams needing a complete vulnerability analysis of their domain and subdomains.',
+    popular: true,
     features: [
-      { name: 'Target Coverage', included: '1 Web App or API (up to 30 endpoints)' },
-      { name: 'Testing Methodology', included: 'Black/Grey box manual exploit chaining' },
-      { name: 'Turnaround Time', included: '5 to 7 business days' },
-      { name: 'Emergency Alerts', included: 'Same-day critical notification' },
-      { name: 'Remediation Retest', included: 'Included free (within 30 days)' },
-      { name: 'Signed Certificate of Attestation', included: true },
-      { name: 'Executive + Technical Report PDF', included: true },
-      { name: 'Dedicated Slack Scoping Channel', included: false },
-      { name: 'Continuous Attack Surface Monitoring', included: false },
+      { name: 'Complete Vulnerability Analysis', included: 'All 8 phases included' },
+      { name: 'Testing Approach', included: 'Manual exploitation and validation' },
+      { name: 'Reports', included: 'Executive + technical report (PDF)' },
+      { name: 'Engineering Walkthrough', included: 'Walkthrough call with your engineers' },
+      { name: 'Remediation Retest', included: 'Free retest after fixes' },
+      { name: 'Critical Findings', included: 'Same-day notification of critical findings' },
+      { name: 'Communication', included: 'Dedicated channel (Slack / Teams)' },
     ],
     ctaText: 'Book a Pentest',
   },
   {
     id: 'retainer',
     name: 'Security Retainer',
-    badge: 'Most Popular',
-    tagline: 'Continuous offensive security and quarterly pentests for fast-moving engineering teams.',
-    pricingLabel: 'Quarterly Retainer',
-    pricingSubtext: 'Billed annually or quarterly with flexible scope allocation',
-    idealFor: 'Growing scaleups and SMEs shipping frequent updates and requiring ongoing assurance.',
-    popular: true,
+    tagline:
+      'For teams that ship often. Regular testing through the year, so new features are checked before attackers find the gaps.',
+    pricingLabel: 'Custom',
+    pricingSubtext: 'Tailored cadence based on release velocity and scope',
+    idealFor:
+      'Growing scaleups and SMEs shipping frequent updates and requiring ongoing assurance.',
+    popular: false,
     features: [
-      { name: 'Target Coverage', included: 'Up to 4 Pentests per year + Cloud Review' },
-      { name: 'Testing Methodology', included: 'Deep manual pentesting + continuous recon' },
-      { name: 'Turnaround Time', included: 'Priority 3 to 5 business days' },
-      { name: 'Emergency Alerts', included: 'Real-time phone + Slack escalation' },
-      { name: 'Remediation Retest', included: 'Unlimited retests during retainer year' },
-      { name: 'Signed Certificate of Attestation', included: true },
-      { name: 'Executive + Technical Report PDF', included: true },
-      { name: 'Dedicated Slack Scoping Channel', included: true },
+      { name: 'Scope Coverage', included: 'Multiple scopes through the year' },
+      { name: 'Testing Approach', included: 'Manual testing + continuous surface review' },
+      { name: 'Critical Findings', included: 'Immediate escalation on Slack / Teams' },
+      { name: 'Remediation Retest', included: 'Included across retainer engagements' },
+      { name: 'Reports', included: 'Executive + technical reports per cycle' },
+      { name: 'Dedicated Channel', included: true },
       { name: 'Continuous Attack Surface Monitoring', included: true },
     ],
-    ctaText: 'Start Security Retainer',
+    ctaText: 'Talk to us about a retainer',
   },
   {
     id: 'enterprise',
     name: 'Enterprise Custom',
-    tagline: 'Full-spectrum adversary simulation, red teaming, and custom compliance frameworks.',
-    pricingLabel: 'Tailored Solution',
-    pricingSubtext: 'Custom contracted scope with SLA guarantees',
-    idealFor: 'FinTech, Healthcare, and enterprise organizations with complex regulatory oversight.',
+    tagline:
+      'For larger or more complex environments: many applications, cloud and network scope, red team exercises, and bespoke reporting.',
+    pricingLabel: 'Custom',
+    pricingSubtext: 'Scoped individually after technical discovery',
+    idealFor:
+      'Larger organizations with multi-app, cloud, internal network, or red team requirements.',
     popular: false,
     features: [
-      { name: 'Target Coverage', included: 'Unlimited apps, APIs, cloud estates & networks' },
-      { name: 'Testing Methodology', included: 'Full Red Team, Adversary Simulation & WAF bypass' },
-      { name: 'Turnaround Time', included: 'Custom rapid-response SLA (24/7 coverage)' },
-      { name: 'Emergency Alerts', included: '24/7 dedicated incident coordinator' },
-      { name: 'Remediation Retest', included: 'Unlimited on-demand re-verifications' },
-      { name: 'Signed Certificate of Attestation', included: true },
-      { name: 'Executive + Technical Report PDF', included: true },
-      { name: 'Dedicated Slack Scoping Channel', included: true },
-      { name: 'Continuous Attack Surface Monitoring', included: true },
+      { name: 'Scope Coverage', included: 'Many applications, cloud, network & >5 subdomains' },
+      { name: 'Testing Approach', included: 'Full Red Team, Adversary Simulation & Infra' },
+      { name: 'Reports', included: 'Bespoke executive & technical reporting' },
+      { name: 'Engineering Debrief', included: 'Walkthrough & purple-team sessions' },
+      { name: 'Remediation Retest', included: 'Included per agreed scope' },
+      { name: 'Dedicated Channel', included: true },
+      { name: 'Custom Rules of Engagement', included: true },
     ],
     ctaText: 'Contact Enterprise Sales',
   },
@@ -638,38 +915,31 @@ export const PRICING_PLANS: PricingPlan[] = [
 
 export const TEAM_MEMBERS: TeamMember[] = [
   {
-    name: 'Karan Rathore',
-    role: 'Founder & Principal Security Researcher',
-    bio: 'Over 12 years of offensive security experience. Former red team lead at global tech firms. Disclosed over 150 critical vulnerabilities in enterprise software.',
-    specialization: 'Adversary Simulation, EDR Evasion, Kernel Exploitation',
-    credential: 'OSCE, OSCP, CISSP',
+    name: 'Application Security',
+    role: 'Web & API Penetration Testing',
+    bio: 'Leads hands-on manual testing of web applications, REST/GraphQL APIs, authentication, and multi-tenant authorization logic.',
+    specialization: 'OWASP ASVS, Business Logic Abuse, BOLA / IDOR, Session Security',
+    credential: 'Bengaluru Practice',
   },
   {
-    name: 'Pooja Venkatesh',
-    role: 'Head of Application Security',
-    bio: 'Leads our web and API pentesting operations in Bengaluru. Specializes in complex multi-tenant BOLA vulnerabilities and authorization logic flaws in FinTech.',
-    specialization: 'Cloud Microservices, GraphQL Security, OWASP ASVS',
-    credential: 'OSWE, GWAPT, AWS Security Specialist',
+    name: 'Cloud & Infrastructure Security',
+    role: 'Cloud & Kubernetes Reviews',
+    bio: 'Assesses AWS, GCP, and Azure environments for IAM privilege escalation paths, storage exposure, and container misconfigurations.',
+    specialization: 'IAM Attack Paths, Kubernetes Hardening, CIS Benchmarks, IaC',
+    credential: 'Bengaluru Practice',
   },
   {
-    name: 'Arjun Nambiar',
-    role: 'Lead Cloud Infrastructure Auditor',
-    bio: 'Deep background in distributed systems and cloud control plane security. Helps engineering teams harden AWS, GCP, and Kubernetes deployments.',
-    specialization: 'Kubernetes Hardening, IAM Attack Paths, Infrastructure-as-Code',
-    credential: 'CKA, CKS, Google Cloud Professional Security Engineer',
+    name: 'Network & Red Team Operations',
+    role: 'Internal Networks & Adversary Simulation',
+    bio: 'Simulates realistic attacker movement across external perimeters, Active Directory, and internal networks to test detection and response.',
+    specialization: 'MITRE ATT&CK, Active Directory, Lateral Movement, Segmentation',
+    credential: 'Bengaluru Practice',
   },
   {
-    name: 'Sneha Deshmukh',
-    role: 'Director of Threat Research',
-    bio: 'Directs our automated recon algorithms and zero-day threat monitoring pipeline. Author of popular open-source offensive security tooling.',
-    specialization: 'Attack Surface Management, Binary Analysis, Threat Modeling',
-    credential: 'OSCE, CRTP, CREST CRT',
-  },
-  {
-    name: 'Farhan Siddiqui',
-    role: 'Senior Network & Active Directory Auditor',
-    bio: 'Expert in internal perimeter penetration testing, hybrid identity infrastructure, and Kerberos privilege escalation pathways.',
-    specialization: 'Active Directory Attacks, Lateral Movement, Zero Trust Audits',
-    credential: 'CRTO, OSCP, eCPPTv2',
+    name: 'Attack Surface & Triage',
+    role: 'Discovery & Vulnerability Verification',
+    bio: 'Runs continuous surface discovery and manually validates automated leads so engineering teams never waste time on false alarms.',
+    specialization: 'Surface Mapping, Human Triage, Reproduction PoCs, CVSS v3.1',
+    credential: 'Bengaluru Practice',
   },
 ];
