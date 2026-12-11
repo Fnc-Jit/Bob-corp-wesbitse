@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Hero } from '../components/home/Hero';
 import { VulnTicker } from '../components/home/VulnTicker';
 import { TrustStrip } from '../components/home/TrustStrip';
@@ -10,6 +10,7 @@ import { ComplianceBand } from '../components/home/ComplianceBand';
 import { Testimonials } from '../components/home/Testimonials';
 import { FaqAccordion } from '../components/home/FaqAccordion';
 import { FinalCta } from '../components/home/FinalCta';
+import { SectionScrollDots } from '../components/home/SectionScrollDots';
 import { ServiceItem } from '../types';
 
 export interface HomeProps {
@@ -26,8 +27,11 @@ export const Home: React.FC<HomeProps> = ({
   onNavigateContact,
   onNavigateMethodology,
 }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+
   return (
-    <div className="w-full">
+    <div ref={containerRef} className="w-full relative">
+      <SectionScrollDots containerRef={containerRef} />
       <Hero
         onBookPentest={onBookPentest}
         onSeeHowWeWork={onNavigateMethodology}
