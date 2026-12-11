@@ -57,7 +57,7 @@ export const FinalCta: React.FC<FinalCtaProps> = ({ onBookPentest, onContactSale
           </div>
 
           <div className="pt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400">
-            <span>✓ Transparent pricing from ₹40,000</span>
+            <span>✓ Every finding manually verified</span>
             <span>✓ Free retest after fixes</span>
             <span>✓ Based in Bengaluru</span>
           </div>

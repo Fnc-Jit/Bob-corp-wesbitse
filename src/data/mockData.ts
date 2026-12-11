@@ -191,11 +191,11 @@ export const METHODOLOGY_PHASES = [
   },
   {
     number: '03',
-    title: 'Automated vulnerability scanning',
+    title: 'Automated agent interventions',
     summary:
-      'Automated sweeps provide breadth across known weaknesses, treated strictly as leads.',
+      'Autonomous security agents probe mapped surfaces and triage leads before human testing.',
     description:
-      'We run scanners across the mapped surface to cover known weaknesses quickly: outdated software, missing security headers, weak TLS settings, exposed files, and common misconfigurations. This gives breadth. Scanner output is treated as a list of leads, never as findings.',
+      'We deploy automated security agents across the mapped attack surface to probe endpoints, inspect headers and TLS posture, and surface exposed assets or misconfigurations at speed. Agent interventions produce high-signal leads rather than raw alert dumps—and every lead still requires human reproduction before entering your report.',
   },
   {
     number: '04',
@@ -270,7 +270,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     fullDescription:
       'A structured, end-to-end assessment of your domain and its in-scope subdomains. We find what is exposed, test how it can be abused, prove which issues are real, and tell you exactly how to fix them.',
     howWeTest:
-      'Every domain goes through our full eight-phase vulnerability analysis: scoping and authorization, attack surface discovery and mapping, automated vulnerability scanning for leads, deep manual testing and validation, safe exploitation and impact analysis, CVSS v3.1 risk rating, reporting with a walkthrough call, and a free retest after fixes.',
+      'Every domain goes through our full eight-phase vulnerability analysis: scoping and authorization, attack surface discovery and mapping, automated agent interventions to surface leads, deep manual testing and validation, safe exploitation and impact analysis, CVSS v3.1 risk rating, reporting with a walkthrough call, and a free retest after fixes.',
     pricingNote:
       'Priced per domain: ₹40,000 for the base domain, ₹10,000 per additional subdomain. More than 5 additional subdomains, contact us.',
     methodology: METHODOLOGY_PHASES.map((p) => `Phase ${p.number} — ${p.title}: ${p.summary}`),
@@ -612,9 +612,9 @@ export const STATS_DATA = [
     helper: 'Confirm your fixes at no extra cost',
   },
   {
-    value: '₹40,000',
-    label: 'Starting price per domain',
-    helper: '₹10,000 per additional subdomain',
+    value: '1-on-1',
+    label: 'Engineer walkthroughs',
+    helper: 'Direct access to testers with stack-specific fixes',
   },
 ];
 
@@ -643,12 +643,12 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
     title: 'Discovery, Analysis & Manual Testing',
     duration: 'Typical: Day 3 - 7',
     summary:
-      'Automated surface mapping and scanning for leads, followed by human validation and business-logic testing.',
+      'Automated surface mapping and agent interventions, followed by human validation and business-logic testing.',
     details:
-      'We map your public attack surface, sweep for known weaknesses, and then spend the bulk of our time on hands-on manual testing of authentication, access controls, and business workflows.',
+      'We map your public attack surface, run automated agent interventions for high-signal leads, and then spend the bulk of our time on hands-on manual testing of authentication, access controls, and business workflows.',
     actionItems: [
       'We map what is actually exposed: pages, endpoints, parameters, technologies, and third-party services.',
-      'Automated tools sweep for known weaknesses and misconfigurations.',
+      'Automated security agents probe for known weaknesses, exposed paths, and misconfigurations.',
       'A human tester validates each result, discards false alarms, and attempts safe proof-of-exploitation.',
       'We test the logic scanners cannot: access control, multi-tenant separation, business-flow abuse.',
       'Critical issues are reported to you immediately, not saved for the final report.',
@@ -792,7 +792,7 @@ export const FAQ_DATA: FaqItem[] = [
     id: 'faq-7',
     question: 'What is included in a complete vulnerability analysis?',
     answer:
-      'Eight phases: scoping, discovery, automated scanning, manual testing, exploitation and impact analysis, risk rating, reporting, and retest. See our methodology page for details.',
+      'Eight phases: scoping, discovery, automated agent interventions, manual testing, exploitation and impact analysis, risk rating, reporting, and retest. See our methodology page for details.',
     category: 'Methodology',
   },
   {

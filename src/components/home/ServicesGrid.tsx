@@ -75,7 +75,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onSelectService }) =
 
                 <div className="pt-4 border-t border-[#F1F5F9] flex items-center justify-between">
                   <span className="text-xs font-medium text-[#64748B]">
-                    {isFeatured ? 'From ₹40,000 per domain' : `Scope: ${service.category}`}
+                    {isFeatured ? 'Full 8-phase assessment' : `Scope: ${service.category}`}
                   </span>
                   <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#047857] group-hover:underline">
                     <span>{isFeatured ? 'See details & methodology' : 'Learn more'}</span>

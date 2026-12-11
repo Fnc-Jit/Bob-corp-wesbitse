@@ -12,7 +12,7 @@ export const StatsRow: React.FC = () => {
             How We Work
           </Badge>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0B1220]">
-            Manual-led testing with transparent pricing
+            Manual-led testing built for zero noise
           </h2>
           <p className="mt-2 text-sm text-[#475569]">
             Every finding delivered to your engineering team is manually reproduced and verified before it enters your report.

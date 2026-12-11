@@ -146,9 +146,9 @@ export const Hero: React.FC<HeroProps> = ({ onBookPentest, onSeeHowWeWork }) => 
             </div>
 
             <div className="mt-14 pt-6 border-t border-[#E2E8F0] flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] tracking-[0.16em] uppercase">
-              <span className="text-[#94A3B8]">PRICING</span>
-              <span className="text-[#475569]">FROM ₹40,000 / DOMAIN</span>
-              <span className="text-[#475569]">+₹10,000 / SUBDOMAIN</span>
+              <span className="text-[#94A3B8]">ASSURANCE</span>
+              <span className="text-[#475569]">MANUAL EXPLOITATION</span>
+              <span className="text-[#475569]">AGENT-ASSISTED DISCOVERY</span>
               <span className="text-[#475569]">FREE RETEST</span>
               <span className="text-[#475569]">MUTUAL NDA</span>
             </div>
